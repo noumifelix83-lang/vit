@@ -1,0 +1,168 @@
+
+/* --- Section Metrics --- */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+ 
+  margin-right: 200px;
+  margin-left: 200px;
+  
+ 
+}
+.metric-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.metric-box {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  padding: 24px;
+  margin-bottom: 20px;
+  transition: ease-in-out 0s; 
+}
+.metric-box h3 {
+  color: black;
+  font-size: 2rem;
+  margin-bottom: 8px;
+    transition: ease-in-out 0.5s; 
+}
+.metric-box p {
+  color:black;
+  font-size: 1rem;
+  padding-top: 50px;
+  transition: ease-in-out 0.5s;
+}
+.metric-box a {
+  color:black;
+  text-decoration: underline;
+  font-size: 0.95rem;
+  transition: ease-in-out 0.5s; 
+}
+.metric-box:hover{
+    background-color: rgb(17,93,90);
+}
+
+.metric-box:hover h3 {
+ color:rgb(181,227,160);
+}
+
+.metric-box:hover p {
+  color: white;
+}
+
+.metric-box:hover a {
+  color: white;
+}
+
+
+
+.metrics h2 ,p{
+padding-bottom: 15px;
+
+}
+
+.metrics P{
+font-size: 14px;
+  opacity: 7px;
+  color: rgb(17,17,17);
+}
+.metrics h2{
+  color:rgb(5,5,5);
+  font-size: 35px;
+}
+.metrics .hm{
+  
+  text-align: center;
+ 
+}
+.metrics{
+min-height: 40vh;
+ padding-top: 40px;
+ background-color:white;
+
+}
+@media screen and (max-width: 1024px) {
+  .metrics-grid {
+    margin: 0 80px;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .metric-box h3 {
+    font-size: 1.6rem;
+  }
+
+  .metric-box p {
+    font-size: 0.95rem;
+    padding-top: 30px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .metrics-grid {
+    margin: 0 40px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .metric-box {
+    padding: 20px;
+  }
+
+  .metric-box h3 {
+    font-size: 1.4rem;
+  }
+
+  .metric-box p {
+    font-size: 0.9rem;
+    padding-top: 20px;
+  }
+
+  .metric-box a {
+    font-size: 0.85rem;
+  }
+
+  .metrics h2 {
+    font-size: 28px;
+  }
+
+  .metrics p {
+    font-size: 13px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .metrics-grid {
+    margin: 0 20px;
+  }
+
+  .metric-box {
+    padding: 16px;
+  }
+
+  .metric-box h3 {
+    font-size: 1.2rem;
+  }
+
+  .metric-box p {
+    font-size: 0.85rem;
+    padding-top: 15px;
+  }
+
+  .metrics h2 {
+    font-size: 24px;
+  }
+
+  .metrics p {
+    font-size: 12px;
+  }
+}
+

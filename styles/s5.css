@@ -1,0 +1,79 @@
+
+
+
+/* Responsive tweaks */
+/* Section 5 - LANGUAGES */
+.languages {
+  background-color: rgb(17, 17, 17);
+  color: white;
+  text-align: center;
+  padding: 80px 20px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.languages h2 {
+  color: rgb(253, 253, 253);
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.languages p {
+  font-size: 1rem;
+  color: rgb(175, 175, 175);
+  max-width: 600px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+
+/* Flags section */
+.languages .flags {
+  margin-top: 30px;
+}
+
+.languages .flags img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* If you have a background image or decoration image */
+.languages .background-deco {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-height: 200px;
+  opacity: 0.2;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Responsive tweaks */
+@media screen and (max-width: 768px) {
+  .languages {
+    padding: 60px 15px 30px;
+  }
+
+  .languages h2 {
+    font-size: 1.8rem;
+  }
+
+  .languages p {
+    font-size: 0.95rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .languages {
+    padding: 50px 10px 20px;
+  }
+
+  .languages h2 {
+    font-size: 1.6rem;
+  }
+
+  .languages p {
+    font-size: 0.9rem;
+  }
+}

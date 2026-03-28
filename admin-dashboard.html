@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de Bord Administrateur - Vital</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles/admin-dashboard.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h1><i class="fas fa-heartbeat"></i> Vital</h1>
+      <p class="subtitle">Administration</p>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="#" class="nav-link active" data-section="dashboard"><i class="fas fa-home"></i> Tableau de Bord</a></li>
+        <li><a href="#" class="nav-link" data-section="users"><i class="fas fa-users"></i> Utilisateurs</a></li>
+        <li><a href="#" class="nav-link" data-section="doctors"><i class="fas fa-stethoscope"></i> Médecins</a></li>
+        <li><a href="#" class="nav-link" data-section="appointments"><i class="fas fa-calendar-check"></i> Rendez-vous</a></li>
+        <li><a href="#" class="nav-link" data-section="consultations"><i class="fas fa-file-medical"></i> Consultations</a></li>
+        <li><a href="#" class="nav-link" data-section="analytics"><i class="fas fa-chart-pie"></i> Analytique</a></li>
+        <li><a href="#" class="nav-link" data-section="reports"><i class="fas fa-file-alt"></i> Rapports</a></li>
+        <li><a href="#" class="nav-link" data-section="settings"><i class="fas fa-cog"></i> Paramètres</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+      <div class="search-container">
+        <input type="text" placeholder="Chercher..." id="searchInput">
+        <i class="fas fa-search"></i>
+      </div>
+      <div class="top-bar-right">
+        <div class="notification-icon">
+          <i class="fas fa-bell"></i>
+          <span class="notification-badge" id="notificationBadge">0</span>
+        </div>
+        <div class="user-profile">
+          <img id="profileImg" src="images/doctor-pictures.jpg" alt="Profil">
+          <div class="user-info">
+            <p id="userName">Administrateur</p>
+            <small>Admin</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="content">
+      <!-- Dashboard Section -->
+      <section id="dashboard-section" class="section active">
+        <div class="section-header">
+          <h2>Tableau de Bord</h2>
+          <p>Vue d'ensemble du système</p>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #e3f2fd;">
+              <i class="fas fa-users" style="color: rgb(17,93,90);"></i>
+            </div>
+            <div class="stat-content">
+              <h3 id="totalUsers">0</h3>
+              <p>Utilisateurs totaux</p>
+              <small id="usersTrend">↑ 12% ce mois</small>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #f3e5f5;">
+              <i class="fas fa-stethoscope" style="color: rgb(17,93,90);"></i>
+            </div>
+            <div class="stat-content">
+              <h3 id="totalDoctors">0</h3>
+              <p>Médecins</p>
+              <small id="doctorsTrend">↑ 5% ce mois</small>
+
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #e8f5e9;">
+              <i class="fas fa-calendar-check" style="color: #388e3c;"></i>
+            </div>
+            <div class="stat-content">
+              <h3 id="totalAppointments">0</h3>
+              <p>Rendez-vous ce mois</p>
+              <small id="appointmentsTrend">↑ 8% ce mois</small>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #fff3e0;">
+              <i class="fas fa-file-medical" style="color: #f57c00;"></i>
+            </div>
+            <div class="stat-content">
+              <h3 id="totalConsultations">0</h3>
+              <p>Consultations ce mois</p>
+              <small id="consultationsTrend">↑ 15% ce mois</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-grid">
+          <div class="chart-card full-width">
+            <h3>Activité du système</h3>
+            <div class="chart-legend">
+              <span><i class="fas fa-circle" style="color: rgb(17,93,90);"></i> Utilisateurs actifs</span>
+              <span><i class="fas fa-circle" style="color: #f57c00;"></i> Consultations</span>
+              <span><i class="fas fa-circle" style="color: #388e3c;"></i> Rendez-vous</span>
+            </div>
+            <canvas id="activityChart"></canvas>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Distribution utilisateurs</h3>
+            <canvas id="userDistributionChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Rendez-vous par médecin</h3>
+            <canvas id="appointmentsByDoctorChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-section">
+          <div class="card">
+            <div class="card-header">
+              <h3>Activité récente</h3>
+              <a href="#" class="view-all">Voir tout</a>
+            </div>
+            <div class="card-body">
+              <div id="recentActivity" class="activity-list">
+                <p class="text-muted">Aucune activité</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Users Section -->
+      <section id="users-section" class="section">
+        <div class="section-header">
+          <h2>Gestion des Utilisateurs</h2>
+          <button class="btn btn-primary" id="addUserBtn"><i class="fas fa-plus"></i> Ajouter utilisateur</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="filter-controls">
+              <input type="text" id="userFilterInput" placeholder="Filtrer par nom...">
+              <select id="roleFilter">
+                <option value="">Tous les rôles</option>
+                <option value="patient">Patient</option>
+                <option value="doctor">Médecin</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Rôle</th>
+                    <th>Statut</th>
+                    <th>Date inscription</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersList">
+                  <tr><td colspan="6" class="text-muted text-center">Chargement...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Doctors Section -->
+      <section id="doctors-section" class="section">
+        <div class="section-header">
+          <h2>Gestion des Médecins</h2>
+          <button class="btn btn-primary" id="addDoctorBtn"><i class="fas fa-plus"></i> Ajouter médecin</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <input type="text" id="doctorFilterInput" placeholder="Filtrer par nom/spécialité...">
+          </div>
+          <div class="card-body">
+            <div class="doctors-grid" id="doctorsList">
+              <p class="text-muted">Chargement...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Appointments Section -->
+      <section id="appointments-section" class="section">
+        <div class="section-header">
+          <h2>Gestion des Rendez-vous</h2>
+          <button class="btn btn-primary" id="addAppointmentBtn"><i class="fas fa-plus"></i> Nouveau rendez-vous</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="filter-controls">
+              <select id="appointmentStatusFilter">
+                <option value="">Tous les statuts</option>
+                <option value="scheduled">Planifié</option>
+                <option value="completed">Complété</option>
+                <option value="cancelled">Annulé</option>
+              </select>
+              <input type="date" id="appointmentDateFilter">
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Patient</th>
+                    <th>Médecin</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="appointmentsList">
+                  <tr><td colspan="6" class="text-muted text-center">Chargement...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Consultations Section -->
+      <section id="consultations-section" class="section">
+        <div class="section-header">
+          <h2>Consultations</h2>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <input type="text" id="consultationFilterInput" placeholder="Filtrer par patient/médecin...">
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Patient</th>
+                    <th>Médecin</th>
+                    <th>Type</th>
+                    <th>Diagnostic</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="consultationsList">
+                  <tr><td colspan="6" class="text-muted text-center">Chargement...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Section -->
+      <section id="analytics-section" class="section">
+        <div class="section-header">
+          <h2>Analytique</h2>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Consultations par mois</h3>
+            <canvas id="consultationsMonthlyChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Appointments par statut</h3>
+            <canvas id="appointmentsStatusChart"></canvas>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Croissance utilisateurs</h3>
+            <canvas id="userGrowthChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Satisfaction patients</h3>
+            <canvas id="satisfactionChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports Section -->
+      <section id="reports-section" class="section">
+        <div class="section-header">
+          <h2>Rapports</h2>
+        </div>
+        <div class="reports-grid">
+          <div class="report-card">
+            <i class="fas fa-file-pdf"></i>
+            <h3>Rapport mensuel</h3>
+            <button class="btn btn-small">Télécharger</button>
+          </div>
+          <div class="report-card">
+            <i class="fas fa-file-excel"></i>
+            <h3>Export utilisateurs</h3>
+            <button class="btn btn-small">Exporter</button>
+          </div>
+          <div class="report-card">
+            <i class="fas fa-chart-bar"></i>
+            <h3>Statistiques médicales</h3>
+            <button class="btn btn-small">Générer</button>
+          </div>
+          <div class="report-card">
+            <i class="fas fa-file-csv"></i>
+            <h3>Données consultations</h3>
+            <button class="btn btn-small">Exporter</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section id="settings-section" class="section">
+        <div class="section-header">
+          <h2>Paramètres système</h2>
+        </div>
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Paramètres généraux</h3>
+            </div>
+            <div class="card-body">
+              <form id="settingsForm">
+                <div class="form-group">
+                  <label>Nom de l'application</label>
+                  <input type="text" value="Vital Télémédecine">
+                </div>
+                <div class="form-group">
+                  <label>Email support</label>
+                  <input type="email" value="support@vital.com">
+                </div>
+                <div class="form-group">
+                  <label>Téléphone support</label>
+                  <input type="tel" value="+33 1 23 45 67 89">
+                </div>
+                <div class="form-group">
+                  <label>Timezone</label>
+                  <select>
+                    <option>Europe/Paris</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Sécurité</h3>
+            </div>
+            <div class="card-body">
+              <div class="security-option">
+                <h4>Authentification à deux facteurs</h4>
+                <label class="toggle">
+                  <input type="checkbox">
+                  <span></span>
+                </label>
+              </div>
+              <div class="security-option">
+                <h4>Sauvegardes automatiques</h4>
+                <label class="toggle">
+                  <input type="checkbox" checked>
+                  <span></span>
+                </label>
+              </div>
+              <div class="security-option">
+                <h4>Logs d'activité</h4>
+                <label class="toggle">
+                  <input type="checkbox" checked>
+                  <span></span>
+                </label>
+              </div>
+              <button class="btn btn-warning" style="margin-top: 20px;">Voir les logs</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Éditer utilisateur</h2>
+      <form id="editForm">
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" id="editName" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="editEmail" required>
+        </div>
+        <div class="form-group">
+          <label>Rôle</label>
+          <select id="editRole">
+            <option value="patient">Patient</option>
+            <option value="doctor">Médecin</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/admin-dashboard.js"></script> 
+</body>
+</html>

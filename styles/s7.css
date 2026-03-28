@@ -1,0 +1,95 @@
+/* debut section 7 */
+.cta {
+  text-align: center;
+  padding: 60px 40px;
+  background-color: #004d3d;
+  color: white;
+
+  max-height: 100vh;
+}
+
+.cta .btn {
+
+  padding: 12px 24px;
+  border: none;
+  border-radius: 25px;
+  
+ background-color: rgb(33,105,97);
+  color:rgb(125,179,138);
+  text-decoration: none;
+  border: solid 1px rgb(214,253,180);
+}
+
+.cta .btnsecondary {
+ 
+  padding: 12px 24px;
+  border: none;
+  border-radius: 25px;
+  background-color: rgb(214,253,180);
+  color: black;
+text-decoration: none;
+}
+
+.cta .conteneur-cta{
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+
+gap:10px;
+}
+
+@media screen and (max-width: 1024px) {
+  .cta {
+    padding: 40px 30px;
+    text-align: center;
+  }
+
+  .cta .conteneur-cta {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .cta .btn,
+  .cta .btnsecondary {
+    width: auto;
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .cta {
+    padding: 30px 20px;
+  }
+
+  .cta .conteneur-cta {
+    gap: 15px;
+  }
+
+  .cta .btn,
+  .cta .btnsecondary {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .cta {
+    padding: 25px 15px;
+  }
+
+  .cta .btn,
+  .cta .btnsecondary {
+    font-size: 13px;
+    padding: 10px 18px;
+  }
+
+  .cta .conteneur-cta {
+    gap: 12px;
+  }
+}

@@ -1,0 +1,145 @@
+.brands {
+  width: 100%;
+  
+}
+
+
+.mots {
+
+  display: flex;
+  align-items: center;
+  /* alignement a la verticale de ma section */
+  justify-content:space-around;
+  /* mes element ce mette a l'horizentale */
+ gap: 0px;
+ /* il garde un ecart de 100 pixel */
+  
+  background-color:rgb(249,251,252);  
+  /* pour definir la coleure de fond*/
+ 
+  /*  definir la marge  interieure de haut des element de ma section2 avec la section1 */
+height: 80px;
+/* pour definir la hauteur et la largeur du fond*/
+
+}
+
+
+.M1
+{
+
+  font-family:'Courier New', Courier, monospace;
+  color: rgb(139,140,144);
+  font-size: 20px;
+  
+}
+.M2
+{
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: rgb(168,174,177);
+  font-size: 24px;
+}
+.M3{
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: rgb(168,174,177);
+  font-size: 24px;
+}
+.M4{
+ font-family: 'Times New Roman', Times, serif;
+color: rgb(168,174,177);
+  font-size: 24px;
+}
+.M5
+{
+ font-family: Georgia, 'Times New Roman', Times, serif;
+   color: rgb(168,174,177);
+  font-size: 24px;
+}
+.M6
+{
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    color: rgb(168,174,177);
+  font-size: 24px;
+}
+.brands {
+  width: 100%;
+}
+
+.mots {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 0px;
+  background-color: rgb(249, 251, 252);
+  height: 80px;
+  padding: 0 1rem;
+  flex-wrap: wrap; /* Permet le retour à la ligne sur petits écrans */
+}
+
+/* Style commun aux éléments M1 à M6 */
+.mots > div {
+  flex: 1 1 auto;
+  text-align: center;
+  min-width: 100px;
+}
+
+/* Typographies spécifiques */
+.M1 {
+  font-family: 'Courier New', Courier, monospace;
+  color: rgb(139, 140, 144);
+  font-size: 1.25rem;
+}
+.M2, .M3, .M4, .M5, .M6 {
+  color: rgb(168, 174, 177);
+  font-size: 1.5rem;
+/* Flowing script manuscrit, idéal pour une ambiance personnelle ou créative */}
+.M2 {
+  font-family: 'Birthstone', cursive;
+}
+
+/* Sans‑serif au look rétro-futuriste, parfait pour titres dynamiques */
+.M3 {
+  font-family: 'Savate', sans-serif;
+}
+
+/* Lettrage stylisé amusant pour visuel chaleureux et accueillant */
+.M4 {
+  font-family: 'Parkinsans', sans-serif;
+}
+
+/* Style brutaliste et industriel, parfait pour marquer les esprits */
+.M5 {
+  font-family: 'Special Gothic Expanded One', sans-serif;
+}
+
+/* Serif expérimentale et audacieuse pour un design expressif */
+.M6 {
+  font-family: 'Clash Display', serif;
+}
+
+
+/*  Responsive Mobile */
+@media (max-width: 768px) {
+  .mots {
+    flex-direction: column;
+    height: auto;
+    padding: 1rem 0;
+  }
+
+  .mots > div {
+    margin: 0.5rem 0;
+    font-size: 1.2rem;
+  }
+}
+
+/*  Responsive Grand écran */
+@media (min-width: 1200px) {
+  .mots {
+    justify-content: space-evenly;
+    gap: 20px;
+  }
+
+  .mots > div {
+    font-size: 1.6rem;
+  }
+}
+

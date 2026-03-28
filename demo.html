@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Démonstration - Vital</title>
+
+<link rel="stylesheet" href="styles/demo.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+</head>
+
+<body>
+
+<header class="demo-header">
+<h1><i class="fas fa-heartbeat"></i> Vital</h1>
+<p>Découvrez comment fonctionne la plateforme</p>
+</header>
+
+
+<section class="demo-container">
+
+<!-- INFO -->
+
+<div class="demo-info">
+
+<h2>Pourquoi demander une démonstration ?</h2>
+
+<p>
+Avec Vital vous pouvez consulter un médecin à distance,
+suivre vos signes vitaux et gérer vos rendez-vous en ligne.
+</p>
+
+<ul>
+
+<li><i class="fa-solid fa-video"></i> Consultation vidéo sécurisée</li>
+<li><i class="fa-solid fa-heart-pulse"></i> Suivi des signes vitaux</li>
+<li><i class="fa-solid fa-calendar-check"></i> Gestion des rendez-vous</li>
+<li><i class="fa-solid fa-comments"></i> Messagerie patient-médecin</li>
+
+</ul>
+
+</div>
+
+
+<!-- FORMULAIRE (même style que register) -->
+
+<div class="container">
+
+<div class="register-card">
+
+<div class="register-header">
+<h2>Demander une démo</h2>
+</div>
+
+<div class="register-body">
+
+<form>
+
+<div class="form-group">
+<label>Nom complet</label>
+<input type="text" name="nom_complet" required>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" name="email" required>
+</div>
+
+<div class="form-group">
+<label>Organisation / Hôpital</label>
+<input type="text" name="organisation">
+</div>
+
+<div class="form-group">
+<label>Type d'utilisateur</label>
+<select name="user_type">
+<option>Patient</option>
+<option>Médecin</option>
+<option>Clinique</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Message</label>
+<textarea name="message" rows="3"></textarea>
+</div>
+
+<button type="submit">Demander la démonstration</button>
+
+</form>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p>© 2026 Vital - Plateforme de télémédecine</p>
+
+</footer>
+
+<script>
+  // Initialiser EmailJS avec ta clé publique
+  emailjs.init('YOUR_PUBLIC_KEY'); // Remplace par ta vraie clé
+
+  document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+    const data = {
+      from_name: formData.get('nom_complet') || 'Utilisateur',
+      from_email: formData.get('email'),
+      organisation: formData.get('organisation'),
+      user_type: formData.get('user_type'),
+      message: formData.get('message')
+    };
+
+    // Désactiver le bouton
+    const btn = this.querySelector('button');
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours...';
+
+    // Envoyer l'email
+    emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', data)
+      .then(function(response) {
+        console.log('SUCCESS!', response.status, response.text);
+        alert('Demande de démo envoyée avec succès !');
+        // Réinitialiser le formulaire
+        document.querySelector('form').reset();
+      }, function(error) {
+        console.log('FAILED...', error);
+        alert('Erreur lors de l\'envoi. Veuillez réessayer.');
+      })
+      .finally(() => {
+        btn.disabled = false;
+        btn.textContent = 'Demander la démonstration';
+      });
+  });
+</script>
+
+</body>
+</html>

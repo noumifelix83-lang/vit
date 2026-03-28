@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Disponibilités - Vitaal</title>
+  <link href="styles/style.CSS" rel="stylesheet">
+  <link rel="stylesheet" href="styles/s1.css">
+  <link rel="stylesheet" href="styles/s2.css">
+  <link rel="stylesheet" href="styles/s3.css">
+  <link rel="stylesheet" href="styles/s4.css">
+  <link rel="stylesheet" href="styles/s5.css">
+  <link rel="stylesheet" href="styles/s6.css">
+  <link rel="stylesheet" href="styles/s7.css">
+  <link rel="stylesheet" href="styles/s8.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    .disponibilites-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .form-section {
+      background: #f9f9f9;
+      padding: 30px;
+      border-radius: 8px;
+      margin-bottom: 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .form-section h2 {
+      margin-top: 0;
+      color: #192d64;
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .form-row.full {
+      grid-template-columns: 1fr;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #192d64;
+      box-shadow: 0 0 5px rgba(25, 45, 100, 0.3);
+    }
+
+    .btn-submit {
+      background: #192d64;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: #0f1a3d;
+    }
+
+    .btn-delete {
+      background: #dc3545;
+      color: white;
+      padding: 6px 15px;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-delete:hover {
+      background: #c82333;
+    }
+
+    .disponibilites-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    .disponibilites-table thead {
+      background: #192d64;
+      color: white;
+    }
+
+    .disponibilites-table th,
+    .disponibilites-table td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    .disponibilites-table tbody tr:hover {
+      background: #f5f5f5;
+    }
+
+    .jour-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: #e3f2fd;
+      color: #192d64;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 15px;
+      background: #4caf50;
+      color: white;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-badge.disabled {
+      background: #f44336;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+    }
+
+    .empty-state p {
+      font-size: 16px;
+      margin: 10px 0;
+    }
+
+    .message {
+      padding: 15px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+
+    .message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .disponibilites-table th,
+      .disponibilites-table td {
+        padding: 10px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<header class="navbar" id="header">
+  <div class="nav-list">
+    <div class="logo">
+      <img src="images/logo.png" alt="">
+      <h1>Vitaal</h1>
+    </div>
+    <ul>
+      <li class="dropdown">
+        <input type="checkbox" id="Providers-toggle" class="dropdown-toggle" />
+        <label for="Providers-toggle" class="dropbtn">
+          Pour les Prestataires
+          <span class="arrow"></span>
+        </label>
+        <ul class="dropdown-content">
+          <li><a href="consultations.html">Consultation virtuelle</a></li>
+          <li><a href="message.html">Messagerie patient</a></li>
+          <li><a href="vitals.html">Surveillance à distance</a></li>
+          <li><a href="disponibilites.html">Disponibilités</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <input type="checkbox" id="clinics-toggle" class="dropdown-toggle" />
+        <label for="clinics-toggle" class="dropbtn">
+          Pour les Cliniques
+          <span class="arrow"></span>
+        </label>
+        <ul class="dropdown-content">
+          <li><a href="dashboard/">Tableau de bord analytique</a></li>
+          <li><a href="appointments.html">Planification multi-prestataires</a></li>
+          <li><a href="#">Outils de conformité</a></li>
+          <li><a href="vitals.html">Intégration DME</a></li>
+        </ul>
+      </li>
+      <div class="menu"><a href="pricing.html">Tarification</a></div>
+    </ul>
+  </div>
+
+  <div class="sign">
+    <ul>
+      <li><a href="login.html" class="btn1">Se connecter</a></li>
+      <li><a href="register.html" class="btn2">S'inscrire</a></li>
+    </ul>
+  </div>
+</header>
+
+<body>
+  <section class="disponibilites-container">
+    <h1 style="text-align: center; color: #192d64; margin-bottom: 40px;">Gérer mes Disponibilités</h1>
+
+    <div id="message" class="message"></div>
+
+    <!-- Formulaire d'ajout -->
+    <div class="form-section">
+      <h2>Ajouter une plage horaire</h2>
+      <form id="form-disponibilite">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="jour_semaine">Jour de la semaine</label>
+            <select id="jour_semaine" required>
+              <option value="">-- Sélectionner --</option>
+              <option value="1">Lundi</option>
+              <option value="2">Mardi</option>
+              <option value="3">Mercredi</option>
+              <option value="4">Jeudi</option>
+              <option value="5">Vendredi</option>
+              <option value="6">Samedi</option>
+              <option value="0">Dimanche</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="heure_debut">Heure de début</label>
+            <input type="time" id="heure_debut" required>
+          </div>
+          <div class="form-group">
+            <label for="heure_fin">Heure de fin</label>
+            <input type="time" id="heure_fin" required>
+          </div>
+          <div class="form-group" style="justify-content: flex-end;">
+            <button type="submit" class="btn-submit" style="margin-top: 30px;">Ajouter</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Tableau des disponibilités -->
+    <div>
+      <h2 style="color: #192d64; margin-bottom: 20px;">Mes disponibilités</h2>
+      <table class="disponibilites-table" id="table-disponibilites">
+        <thead>
+          <tr>
+            <th>Jour</th>
+            <th>Heure de début</th>
+            <th>Heure de fin</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-disponibilites">
+        </tbody>
+      </table>
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <p><i class="fas fa-calendar-times" style="font-size: 40px; color: #ccc; margin-bottom: 20px; display: block;"></i></p>
+        <p>Aucune disponibilité ajoutée pour le moment.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h4 class="accordion-header">Pour les prestataires</h4>
+        <ul class="accordion-content">
+          <li>Consultation virtuelle</li>
+          <li>Messagerie patients</li>
+          <li>Planification télésanté</li>
+          <li>Surveillance à distance</li>
+          <li>Notes cliniques & historique</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4 class="accordion-header">Pour les cliniques</h4>
+        <ul class="accordion-content">
+          <li>Tableau de bord analytique</li>
+          <li>Planification multi-prestataires</li>
+          <li>Outils de conformité</li>
+          <li>Intégration DSE</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4 class="accordion-header">Entreprise</h4>
+        <ul class="accordion-content">
+          <li>Qui sommes-nous</li>
+          <li>Carrières</li>
+          <li>Recherche</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <div class="footer-social">
+          <a href="#" aria-label="X"><i class="fab fa-xmark" aria-hidden="true"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Localisation"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Paiements"><i class="fas fa-dollar-sign" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; Vitaal 2025 <a href="#">Conditions d'utilisation</a> <a href="#">Politique de confidentialité</a> <a href="#">Cookies</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const jours = {
+      0: 'Dimanche',
+      1: 'Lundi',
+      2: 'Mardi',
+      3: 'Mercredi',
+      4: 'Jeudi',
+      5: 'Vendredi',
+      6: 'Samedi'
+    };
+
+    // Afficher / masquer message
+    function afficherMessage(texte, type = 'success') {
+      const msg = document.getElementById('message');
+      msg.textContent = texte;
+      msg.className = 'message ' + type;
+      setTimeout(() => {
+        msg.className = 'message';
+      }, 4000);
+    }
+
+    // Charger les disponibilités
+    async function chargerDisponibilites() {
+      try {
+        const reponse = await fetch('backend/config/api/disponibilites.php?id_medecin=2', {
+          method: 'GET'
+        });
+        
+        if (!reponse.ok) throw new Error('Erreur réseau');
+        
+        const donnees = await reponse.json();
+        afficherDisponibilites(donnees.data);
+      } catch (err) {
+        console.error('Erreur:', err);
+        afficherMessage('Erreur lors du chargement des disponibilités', 'error');
+      }
+    }
+
+    // Afficher les disponibilités dans le tableau
+    function afficherDisponibilites(disponibilites) {
+      const tbody = document.getElementById('tbody-disponibilites');
+      const emptyState = document.getElementById('empty-state');
+
+      tbody.innerHTML = '';
+
+      if (!disponibilites || disponibilites.length === 0) {
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+
+      disponibilites.forEach(disp => {
+        const tr = document.createElement('tr');
+        const jour = jours[disp.jour_semaine] || 'N/A';
+        const statut = disp.est_disponible 
+          ? '<span class="status-badge">Disponible</span>' 
+          : '<span class="status-badge disabled">Indisponible</span>';
+
+        tr.innerHTML = `
+          <td><span class="jour-badge">${jour}</span></td>
+          <td>${disp.heure_debut}</td>
+          <td>${disp.heure_fin}</td>
+          <td>${statut}</td>
+          <td>
+            <button class="btn-delete" onclick="supprimerDisponibilite(${disp.id})">
+              <i class="fas fa-trash"></i> Supprimer
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Ajouter une disponibilité
+    document.getElementById('form-disponibilite').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const jour_semaine = document.getElementById('jour_semaine').value;
+      const heure_debut = document.getElementById('heure_debut').value;
+      const heure_fin = document.getElementById('heure_fin').value;
+
+      if (!jour_semaine || !heure_debut || !heure_fin) {
+        afficherMessage('Tous les champs sont obligatoires', 'error');
+        return;
+      }
+
+      if (heure_fin <= heure_debut) {
+        afficherMessage('L\'heure de fin doit être après l\'heure de début', 'error');
+        return;
+      }
+
+      try {
+        const reponse = await fetch('backend/config/api/disponibilites.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id_medecin: 2,
+            jour_semaine: parseInt(jour_semaine),
+            heure_debut,
+            heure_fin,
+            est_disponible: 1
+          })
+        });
+
+        const data = await reponse.json();
+
+        if (data.success) {
+          afficherMessage('Disponibilité ajoutée avec succès!', 'success');
+          document.getElementById('form-disponibilite').reset();
+          chargerDisponibilites();
+        } else {
+          afficherMessage(data.message || 'Erreur lors de l\'ajout', 'error');
+        }
+      } catch (err) {
+        console.error('Erreur:', err);
+        afficherMessage('Erreur serveur', 'error');
+      }
+    });
+
+    // Supprimer une disponibilité
+    async function supprimerDisponibilite(id) {
+      if (!confirm('Êtes-vous sûr de vouloir supprimer cette disponibilité ?')) return;
+
+      try {
+        const reponse = await fetch('backend/config/api/disponibilites.php', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id })
+        });
+
+        const data = await reponse.json();
+
+        if (data.success) {
+          afficherMessage('Disponibilité supprimée avec succès!', 'success');
+          chargerDisponibilites();
+        } else {
+          afficherMessage(data.message || 'Erreur lors de la suppression', 'error');
+        }
+      } catch (err) {
+        console.error('Erreur:', err);
+        afficherMessage('Erreur serveur', 'error');
+      }
+    }
+
+    // Charger les disponibilités au démarrage
+    document.addEventListener('DOMContentLoaded', chargerDisponibilites);
+
+    // Gestion du footer accordion
+    document.addEventListener("DOMContentLoaded", function () {
+      const headers = document.querySelectorAll(".accordion-header");
+
+      headers.forEach(header => {
+        header.addEventListener("click", () => {
+          const isActive = header.classList.contains("active");
+
+          headers.forEach(h => {
+            h.classList.remove("active");
+            const content = h.nextElementSibling;
+            if (content && content.classList.contains("accordion-content")) {
+              content.style.maxHeight = null;
+            }
+          });
+
+          if (!isActive) {
+            header.classList.add("active");
+            const content = header.nextElementSibling;
+            if (content && content.classList.contains("accordion-content")) {
+              content.style.maxHeight = content.scrollHeight + "px";
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

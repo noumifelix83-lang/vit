@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inscription - Vital</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, rgb(17,93,90), rgb(17,93,90));
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px; /* Augmenté pour plus de champs */
+    }
+
+    .register-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+
+    .register-header {
+      background: rgb(17,93,90);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .register-body {
+      padding: 30px 25px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: rgb(17,93,90);
+      box-shadow: 0 0 5px rgba(17,93,90,0.6);
+    }
+
+    .input-icon {
+      position: relative;
+    }
+
+    .input-icon i {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .input-icon i.password-toggle {
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .input-icon i.password-toggle:hover {
+      color: rgb(17,93,90);
+    }
+
+    /* Champs en grille pour économiser de l'espace */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .form-row.full {
+      grid-template-columns: 1fr;
+    }
+
+    /*  CHECKBOX CENTRÉE */
+    .terms {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 8px;
+      margin: 15px 0;
+      font-size: 13px;
+    }
+
+    .terms input {
+      width: auto;
+    }
+
+    .terms label {
+      margin: 0;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    /* Champ spécialisation caché par défaut */
+    .specialisation-group {
+      display: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: rgb(17,93,90);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #145c58;
+    }
+
+    .register-message {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      display: none;
+      text-align: center;
+    }
+
+    .success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      display: block;
+    }
+
+    .error {
+      background: #ffebee;
+      color: #c62828;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <div class="register-card">
+
+    <div class="register-header">
+      <h1><i class="fas fa-heartbeat"></i> Vital</h1>
+      <p>Créez votre compte</p>
+    </div>
+
+    <div class="register-body">
+      <form id="registerForm">
+
+        <div class="form-group">
+          <label for="nom_complet">Nom complet *</label>
+          <input type="text" id="nom_complet" name="nom_complet" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mot_de_passe">Mot de passe *</label>
+            <div class="input-icon">
+              <input type="password" id="mot_de_passe" name="mot_de_passe" required>
+              <i class="fas fa-eye password-toggle" title="Afficher le mot de passe" aria-label="Afficher le mot de passe"></i>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirmer mot de passe *</label>
+            <div class="input-icon">
+              <input type="password" id="confirmPassword" required>
+              <i class="fas fa-eye password-toggle" title="Afficher le mot de passe" aria-label="Afficher le mot de passe"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="role">Vous êtes *</label>
+            <select id="role" name="role" required>
+              <option value="">-- Sélectionnez --</option>
+              <option value="patient">Patient</option>
+              <option value="medecin">Médecin</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="telephone">Téléphone</label>
+            <input type="tel" id="telephone" name="telephone">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date_naissance">Date de naissance</label>
+            <input type="date" id="date_naissance" name="date_naissance">
+          </div>
+          <div class="form-group specialisation-group">
+            <label for="specialisation">Spécialisation</label>
+            <input type="text" id="specialisation" name="specialisation" placeholder="Ex: Cardiologie">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="adresse">Adresse</label>
+          <input type="text" id="adresse" name="adresse" placeholder="Votre adresse complète">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ville">Ville</label>
+            <input type="text" id="ville" name="ville">
+          </div>
+          <div class="form-group">
+            <label for="code_postal">Code postal</label>
+            <input type="text" id="code_postal" name="code_postal">
+          </div>
+        </div>
+
+        <!--  CHECKBOX CENTRÉE -->
+        <div class="terms">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">J'accepte les conditions</label>
+        </div>
+
+        <button type="submit" id="registerBtn">S'inscrire</button>
+      </form>
+
+      <div id="registerMessage" class="register-message"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const messageDiv = document.getElementById("registerMessage");
+  const btn = document.getElementById("registerBtn");
+
+  const password = document.getElementById("mot_de_passe").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const terms = document.getElementById("terms").checked;
+
+  messageDiv.style.display = "none";
+
+  if (password !== confirmPassword) {
+    messageDiv.textContent = "Les mots de passe ne correspondent pas.";
+    messageDiv.className = "register-message error";
+    messageDiv.style.display = "block";
+    return;
+  }
+
+  if (!terms) {
+    messageDiv.textContent = "Veuillez accepter les conditions.";
+    messageDiv.className = "register-message error";
+    messageDiv.style.display = "block";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Inscription en cours...";
+
+  try {
+    const response = await fetch(
+      "http://127.0.0.1:8080/vital/backend/config/api/register.php",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          nom_complet: document.getElementById("nom_complet").value,
+          email: document.getElementById("email").value,
+          mot_de_passe: password,
+          role: document.getElementById("role").value,
+          telephone: document.getElementById("telephone").value,
+          date_naissance: document.getElementById("date_naissance").value,
+          adresse: document.getElementById("adresse").value,
+          ville: document.getElementById("ville").value,
+          code_postal: document.getElementById("code_postal").value,
+          specialisation: document.getElementById("specialisation").value
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Erreur HTTP " + response.status);
+    }
+
+    const result = await response.json();
+
+    if (result.success) {
+      messageDiv.textContent = result.message;
+      messageDiv.className = "register-message success";
+      messageDiv.style.display = "block";
+      document.getElementById("registerForm").reset();
+      // Masquer le champ spécialisation après reset
+      document.querySelector('.specialisation-group').style.display = 'none';
+      // Redirection vers la page de connexion
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 2000);
+    } else {
+      messageDiv.textContent = result.message || "Erreur inconnue.";
+      messageDiv.className = "register-message error";
+      messageDiv.style.display = "block";
+    }
+
+  } catch (err) {
+    console.error(err);
+    messageDiv.textContent = "Erreur serveur ou problème CORS.";
+    messageDiv.className = "register-message error";
+    messageDiv.style.display = "block";
+  }
+
+  btn.disabled = false;
+  btn.textContent = "S'inscrire";
+});
+
+// Afficher/masquer spécialisation selon le rôle
+document.getElementById("role").addEventListener("change", function() {
+  const specialisationGroup = document.querySelector('.specialisation-group');
+  if (this.value === 'medecin') {
+    specialisationGroup.style.display = 'block';
+  } else {
+    specialisationGroup.style.display = 'none';
+    document.getElementById("specialisation").value = '';
+  }
+});
+
+// Toggle affichage du mot de passe
+const toggles = document.querySelectorAll(".password-toggle");
+toggles.forEach((toggle) => {
+  toggle.addEventListener("click", () => {
+    const input = toggle.closest(".input-icon")?.querySelector("input");
+    if (!input) return;
+
+    const isHidden = input.type === "password";
+    input.type = isHidden ? "text" : "password";
+
+    toggle.classList.toggle("fa-eye", !isHidden);
+    toggle.classList.toggle("fa-eye-slash", isHidden);
+    toggle.title = isHidden ? "Masquer le mot de passe" : "Afficher le mot de passe";
+    toggle.setAttribute("aria-label", toggle.title);
+  });
+});
+</script>
+</body>
+</html>

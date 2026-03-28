@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Consultations - Vital</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, rgb(17,93,90), rgb(17,93,90));
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px;
+      gap: 20px;
+    }
+
+    .container { width: 100%; max-width: 1100px; }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, rgb(17,93,90), rgb(17,93,90));
+      color: #fff;
+      padding: 20px;
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-header h2 {
+      font-size: 20px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .card-body { padding: 18px; }
+
+    .controls {
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex-wrap: wrap;
+    }
+
+    .controls input, .controls select {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+    }
+
+    .btn {
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: none;
+      color: white;
+      background: linear-gradient(135deg, rgb(17,93,90), rgb(17,93,90));
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn.secondary { background: #666; }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 900px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    th { background: #fafafa; font-weight: 700; }
+
+    .muted { color: #666; font-size: 13px; }
+
+    .actions button {
+      margin-right: 6px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .actions .edit { background: #1e88e5; color: #fff; }
+    .actions .delete { background: #e53935; color: #fff; }
+    .actions .view { background: #43a047; color: #fff; }
+    .actions .call { background: #17a2b8; color: #fff; }
+
+    .message {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 6px;
+      display: none;
+    }
+    .message.success { background: #e8f5e9; color: #2e7d32; display:block; }
+    .message.error { background: #ffebee; color: #c62828; display:block; }
+
+    .form-panel {
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      max-width: 520px;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .form-row { display: grid; gap: 10px; margin-bottom: 8px; grid-template-columns: 1fr 1fr; }
+    .form-row.single { grid-template-columns: 1fr; }
+    label { font-size: 13px; color: #333; font-weight: 600; }
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+
+    .form-actions { display:flex; gap:10px; justify-content:flex-end; margin-top: 8px; }
+
+    @media (max-width: 700px) {
+      .form-row { grid-template-columns: 1fr; }
+      table { min-width: 700px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-notes-medical"></i> Consultations</h2>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="btn" id="btnNew"><i class="fas fa-plus"></i> Nouvelle consultation</button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="controls">
+          <input type="text" id="filter_patient" placeholder="Patient ID (ou vide)" />
+          <input type="text" id="filter_doctor" placeholder="Doctor ID (ou vide)" />
+          <input type="text" id="filter_id" placeholder="Consultation ID" style="width:120px"/>
+          <button class="btn secondary" id="btnFilter"><i class="fas fa-filter"></i> Filtrer</button>
+          <button class="btn secondary" id="btnClear"><i class="fas fa-eraser"></i> Effacer</button>
+          <div style="margin-left:auto" class="muted" id="countLabel"></div>
+        </div>
+
+        <div id="msg" class="message"></div>
+
+        <div class="table-wrap">
+          <table id="consultationsTable" aria-live="polite">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Médecin</th>
+                <th>Appointment ID</th>
+                <th>Date</th>
+                <th>Rapport</th>
+                <th>Prescription</th>
+                <th>Actions</th>
+
+              </tr>
+            </thead>
+            <tbody>
+              <!-- contenu généré dynamiquement -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Form panel -->
+        <div class="form-panel" id="formPanel" aria-hidden="true">
+          <form id="consultForm">
+            <input type="hidden" id="c_id" />
+            <div class="form-row">
+              <div>
+                <label for="appointment_id">Appointment ID</label>
+                <input type="text" id="appointment_id" placeholder="optionnel" />
+              </div>
+              <div>
+                <label for="consultation_date">Date</label>
+                <input type="text" id="consultation_date" placeholder="sera définie par le serveur si vide" disabled />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="patient_id">Patient ID</label>
+                <input type="number" id="patient_id" required />
+              </div>
+              <div>
+                <label for="doctor_id">Doctor ID</label>
+                <input type="number" id="doctor_id" required />
+              </div>           
+            </div>
+
+            <div class="form-row single">
+              <div>
+                <label for="report">Rapport</label>
+                <textarea id="report" placeholder="Détails de la consultation"></textarea>
+              </div>
+            </div>
+            <div class="form-row single">
+              <div>
+                <label for="prescription">Prescription</label>
+                <textarea id="prescription" placeholder="Médicaments prescrits"></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn" id="btnSave"><i class="fas fa-save"></i> Enregistrer</button>
+              <button type="button" class="btn secondary" id="btnCancel">Annuler</button>
+            </div>
+
+<script>
+  
+
+(() => {
+   const API = "http://127.0.0.1:8080/vital/backend/config/api/consultations.php";
+  const tableBody = document.querySelector("#consultationsTable tbody");
+  const msg = document.getElementById("msg");
+  const countLabel = document.getElementById("countLabel");
+
+  const formPanel = document.getElementById("formPanel");
+  const consultForm = document.getElementById("consultForm");
+  const btnNew = document.getElementById("btnNew");
+  const btnCancel = document.getElementById("btnCancel");
+  const btnFilter = document.getElementById("btnFilter");
+  const btnClear = document.getElementById("btnClear");
+
+  // Filters
+  const filterPatient = document.getElementById("filter_patient");
+  const filterDoctor = document.getElementById("filter_doctor");
+  const filterId = document.getElementById("filter_id");
+
+  // Show message
+  function showMessage(text, type="success", timeout=3500) {
+    msg.textContent = text;
+    msg.className = "message " + (type === "success" ? "success" : "error");
+    if (timeout) {
+      setTimeout(() => { msg.className = "message"; msg.textContent = ""; }, timeout);
+    }
+  }
+
+  // Toggle form panel
+  function openForm(mode="new", data = null) {
+    formPanel.style.display = "block";
+    formPanel.setAttribute("aria-hidden","false");
+    if (mode === "new") {
+      document.getElementById("c_id").value = "";
+      document.getElementById("appointment_id").value = "";
+      document.getElementById("patient_id").value = "";
+      document.getElementById("doctor_id").value = "";
+      document.getElementById("report").value = "";
+      document.getElementById("prescription").value = "";
+      document.getElementById("consultation_date").value = "";
+      document.getElementById("btnSave").textContent = "Créer";
+      document.getElementById("btnSave").insertAdjacentHTML("afterbegin", '<i class="fas fa-save"></i> ');
+    } else if (data) {
+      document.getElementById("c_id").value = data.id || "";
+      document.getElementById("appointment_id").value = data.appointment_id || "";
+      document.getElementById("patient_id").value = data.patient_id || "";
+      document.getElementById("doctor_id").value = data.doctor_id || "";
+      document.getElementById("report").value = data.report || "";
+      document.getElementById("prescription").value = data.prescription || "";
+      document.getElementById("consultation_date").value = data.consultation_date || "";
+      document.getElementById("btnSave").textContent = "Mettre à jour";
+      document.getElementById("btnSave").insertAdjacentHTML("afterbegin", '<i class="fas fa-save"></i> ');
+    }
+    window.scrollTo({ top: formPanel.offsetTop - 20, behavior: "smooth" });
+  }
+
+  function closeForm() {
+    formPanel.style.display = "none";
+    formPanel.setAttribute("aria-hidden","true");
+  }
+
+  // Fetch and render consultations
+  async function loadConsultations() {
+    try {
+      const params = new URLSearchParams();
+      if (filterPatient.value.trim()) params.append("patient_id", filterPatient.value.trim());
+      if (filterDoctor.value.trim()) params.append("doctor_id", filterDoctor.value.trim());
+      if (filterId.value.trim()) params.append("id", filterId.value.trim());
+
+      const url = API + (params.toString() ? ("?"+params.toString()) : "");
+      const res = await fetch(url, { method: "GET", headers: { "Accept":"application/json" }});
+      if (!res.ok) throw new Error("Erreur réseau "+res.status);
+      const data = await res.json();
+
+      renderTable(data || []);
+    } catch (err) {
+      showMessage(err.message || "Impossible de charger les consultations", "error", 5000);
+      tableBody.innerHTML = "";
+      countLabel.textContent = "";
+    }
+  }
+
+  function renderTable(rows) {
+    tableBody.innerHTML = "";
+    if (!rows.length) {
+      tableBody.innerHTML = `<tr><td colspan="8" class="muted">Aucune consultation trouvée</td></tr>`;
+      countLabel.textContent = "0 consultations";
+      return;
+    }
+
+    rows.forEach(r => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${escapeHtml(r.id)}</td>
+        <td>
+          <div><strong>${escapeHtml(r.patient_name || ("ID:"+r.patient_id))}</strong></div>
+          <div class="muted">ID: ${escapeHtml(r.patient_id)}</div>
+        </td>
+        <td>
+          <div><strong>${escapeHtml(r.doctor_name || ("ID:"+r.doctor_id))}</strong></div>
+          <div class="muted">ID: ${escapeHtml(r.doctor_id)}</div>
+        </td>
+        <td>${escapeHtml(r.appointment_id || "")}</td>
+        <td class="muted">${escapeHtml(r.consultation_date || r.created_at || "")}</td>
+        <td>${escapeHtml(truncate(r.report, 80))}</td>
+        <td>${escapeHtml(truncate(r.prescription, 80))}</td>
+        <td class="actions">
+          <button class="view" data-id="${r.id}"><i class="fas fa-eye"></i></button>
+          <button class="edit" data-id="${r.id}"><i class="fas fa-edit"></i></button>
+          <button class="delete" data-id="${r.id}"><i class="fas fa-trash"></i></button>
+        </td>
+      `;
+      tableBody.appendChild(tr);
+    });
+
+    countLabel.textContent = rows.length + " consultation(s)";
+  }
+
+  // Helpers
+  function escapeHtml(s) {
+    if (s === null || s === undefined) return "";
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function truncate(s, len=80) {
+    if (!s) return "";
+    return s.length > len ? s.slice(0,len-1) + "…" : s;
+  }
+
+  // Create or update
+  consultForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("c_id").value;
+    const payload = {
+      appointment_id: document.getElementById("appointment_id").value || null,
+      patient_id: Number(document.getElementById("patient_id").value) || null,
+      doctor_id: Number(document.getElementById("doctor_id").value) || null,
+      report: document.getElementById("report").value || null,
+      prescription: document.getElementById("prescription").value || null
+    };
+
+    // Basic validation
+    if (!payload.patient_id || !payload.doctor_id) {
+      showMessage("Patient ID et Doctor ID requis.", "error");
+      return;
+    }
+
+    try {
+      let res, json;
+      if (!id) {
+        // Create g
+        res = await fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.message || "Erreur création");
+        showMessage("Consultation créée.", "success");
+      } else {
+        // Update (PUT)
+        payload.id = id;
+        res = await fetch(API, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.message || "Erreur mise à jour");
+        showMessage("Consultation mise à jour.", "success");
+      }
+      closeForm();
+      await loadConsultations();
+    } catch (err) {
+      showMessage(err.message || "Erreur serveur", "error", 6000);
+    }
+  });
+
+  // Delegated actions (view / edit / delete)
+  tableBody.addEventListener("click", async (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const id = btn.getAttribute("data-id");
+    if (btn.classList.contains("view")) {
+      // Simple view: fetch single consultation via GET?id=
+      try {
+        const res = await fetch(API + "?id=" + encodeURIComponent(id));
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) throw new Error("Consultation introuvable");
+        const c = data[0];
+        openForm("view", c);
+        // make fields readonly when viewing
+        Array.from(consultForm.elements).forEach(el => el.disabled = true);
+        document.getElementById("btnSave").style.display = "none";
+      } catch (err) {
+        showMessage(err.message || "Erreur lors de l'affichage", "error");
+      }
+    } else if (btn.classList.contains("edit")) {
+      try {
+        const res = await fetch(API + "?id=" + encodeURIComponent(id));
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) throw new Error("Consultation introuvable");
+        const c = data[0];
+        openForm("edit", c);
+        Array.from(consultForm.elements).forEach(el => el.disabled = false);
+        document.getElementById("btnSave").style.display = "";
+      } catch (err) {
+        showMessage(err.message || "Erreur lors de la récupération", "error");
+      }
+    } else if (btn.classList.contains("delete")) {
+      if (!confirm("Supprimer cette consultation ? Cette action est irréversible.")) return;
+      try {
+        const res = await fetch(API, {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.message || "Erreur suppression");
+        showMessage("Consultation supprimée.", "success");
+        await loadConsultations();
+      } catch (err) {
+        showMessage(err.message || "Erreur serveur", "error", 6000);
+      }
+    }
+  });
+
+  // Buttons
+  btnNew.addEventListener("click", () => {
+    // ensure form panel isn't stuck open and clear any previous state
+    try { closeForm(); } catch (e) {}
+    Array.from(consultForm.elements).forEach(el => el.disabled = false);
+    document.getElementById("btnSave").style.display = "";
+    openForm("new");
+  });
+
+  // fallback: catch clicks anywhere in header (icon/text) in case target misses button element
+  document.querySelector('.card-header').addEventListener('click', e => {
+    if (e.target.closest('#btnNew') || e.target.classList.contains('fa-plus')) {
+      Array.from(consultForm.elements).forEach(el => el.disabled = false);
+      document.getElementById('btnSave').style.display = '';
+      openForm('new');
+    }
+  });
+
+  btnCancel.addEventListener("click", (e) => {
+    e.preventDefault();
+    closeForm();
+  });
+
+  btnFilter.addEventListener("click", () => loadConsultations());
+  btnClear.addEventListener("click", () => {
+    filterPatient.value = "";
+    filterDoctor.value = "";
+    filterId.value = "";
+    loadConsultations();
+  });
+
+  // Initial load
+  loadConsultations();
+
+  // Close view mode on form panel click outside (optional UX)
+  document.addEventListener("click", (e) => {
+    if (!formPanel.contains(e.target) && e.target !== btnNew) {
+      // restore save button enabled state
+      document.getElementById("btnSave").style.display = "";
+    }
+  });
+
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connexion - Vital</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, rgb(17,93,90), rgb(17,93,90));
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .auth-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .auth-header {
+      background: linear-gradient(135deg, rgb(17,93,90), rgb(17,93,90));
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .auth-header h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .auth-header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .auth-body {
+      padding: 30px 25px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: rgb(17,93,90);
+      box-shadow: 0 0 0 3px rgba(17,93,90,0.15);
+    }
+
+    .input-icon {
+      position: relative;
+    }
+
+    .input-icon i {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .input-icon i.password-toggle {
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .input-icon i.password-toggle:hover {
+      color: rgb(17,93,90);
+    }
+
+    .input-icon input {
+      padding-right: 35px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, rgb(17,93,90), rgb(17,93,90));
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(17,93,90,0.3);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .auth-message {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 14px;
+      display: none;
+    }
+
+    .auth-message.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      display: block;
+    }
+
+    .auth-message.error {
+      background: #ffebee;
+      color: #c62828;
+      display: block;
+    }
+
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .options a {
+      color: #19d257;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-footer {
+      padding: 20px 25px;
+      background: #f9f9f9;
+      border-top: 1px solid #e0e0e0;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .auth-footer a {
+      color: #19d257;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="auth-card">
+
+      <div class="auth-header">
+        <h1><i class="fas fa-heartbeat"></i> Vital</h1>
+        <p>Connectez-vous à votre compte</p>
+      </div>
+
+      <div class="auth-body">
+        <form id="loginForm" autocomplete="on">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Adresse Email</label>
+              <input type="email" id="email" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="password">Mot de passe</label>
+              <div class="input-icon">
+                <input type="password" id="password" required>
+                <i class="fas fa-eye password-toggle" title="Afficher le mot de passe" aria-label="Afficher le mot de passe"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="options">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="remember" style="width:14px; height:14px; margin:0;">
+              <span style="font-size:13px; color:#666;">Se souvenir de moi</span>
+            </label>
+
+            <a href="forgot.html">Mot de passe oublié ?</a>
+          </div>
+
+          <button type="submit" id="loginBtn">Se connecter</button>
+        </form>
+
+        <div id="authMessage" class="auth-message"></div>
+      </div>
+
+      <div class="auth-footer">
+        Pas encore de compte ? <a href="register.html">S'inscrire</a>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("loginForm");
+  const messageDiv = document.getElementById("authMessage");
+  const btn = document.getElementById("loginBtn");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    messageDiv.style.display = "none";
+ try {
+    const response = await fetch(
+      "http://127.0.0.1:8080/vital/backend/config/api/login.php",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+          body: JSON.stringify({ email, password })
+        }
+      );
+
+      const result = await response.json();
+
+      if (result.success) {
+  messageDiv.textContent = result.message;
+  messageDiv.className = "auth-message success";
+  messageDiv.style.display = "block";
+
+  // Sauvegarde l'utilisateur en localStorage
+  localStorage.setItem("user", JSON.stringify(result.user));
+
+  // Redirection vers le dashboard approprié
+  if (result.user.role === "doctor") {
+    window.location.href = "doctor-dashboard.html";
+  } else {
+    window.location.href = "patient-dashboard.html";
+  }
+}
+
+      else {
+        messageDiv.textContent = result.message;
+        messageDiv.className = "auth-message error";
+        messageDiv.style.display = "block";
+      }
+
+    } catch (err) {
+      messageDiv.textContent = "Erreur serveur ou CORS";
+      messageDiv.className = "auth-message error";
+      messageDiv.style.display = "block";
+    }
+  });
+
+  // Toggle affichage du mot de passe (icône "œil")
+  const passwordInput = document.getElementById("password");
+  const toggle = document.querySelector(".password-toggle");
+
+  if (toggle && passwordInput) {
+    toggle.addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      toggle.classList.toggle("fa-eye", !isHidden);
+      toggle.classList.toggle("fa-eye-slash", isHidden);
+      toggle.title = isHidden ? "Masquer le mot de passe" : "Afficher le mot de passe";
+      toggle.setAttribute("aria-label", toggle.title);
+    });
+  }
+});
+</script>

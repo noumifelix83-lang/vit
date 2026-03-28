@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vitaal - Soins de Santé Virtuels</title>
+  <link  href="styles/style.CSS" rel="stylesheet">
+    
+  <link rel="stylesheet" href="styles/style.CSS">
+  <link rel="stylesheet" href="styles/s1.css">
+  <link rel="stylesheet" href="styles/s2.css">
+  <link rel="stylesheet" href="styles/s3.css">
+  <link rel="stylesheet" href="styles/s4.css">
+  <link rel="stylesheet" href="styles/s5.css">
+  <link rel="stylesheet" href="styles/s6.css">
+  <link rel="stylesheet" href="styles/s7.css">
+  <link rel="stylesheet" href="styles/s8.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3.11.0/dist/email.min.js"></script>
+  <script src="https://meet.jit.si/external_api.js"></script>
+</head>
+
+<body>
+<!-- header de la page de ma page -->
+<header class="navbar" id="header">
+  <div class="nav-list">
+    <div class="logo">
+      <img src="images/logo.png" alt="">
+      <h1>Vitaal</h1>
+    </div>
+    <ul>
+      <li class="dropdown">
+        <input type="checkbox" id="Providers-toggle" class="dropdown-toggle" />
+        <label for="Providers-toggle" class="dropbtn">
+          Pour les Prestataires
+          <span class="arrow"></span>
+        </label>
+        <ul class="dropdown-content">
+          <li><a href="consultations.html">Consultation virtuelle</a></li>
+          <li><a href="message.html">Messagerie patient</a></li>
+          <li><a href="vitals.html">Surveillance à distance</a></li>
+          <li><a href="#">Rôles cliniques & Recrutement</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <input type="checkbox" id="clinics-toggle" class="dropdown-toggle" />
+        <label for="clinics-toggle" class="dropbtn">
+          Pour les Cliniques
+          <span class="arrow"></span>
+        </label>
+        <ul class="dropdown-content">
+          <li><a href="dasboard.html">Tableau de bord analytique</a></li>
+          <li><a href="appointments.html">Planification multi-prestataires</a></li>
+          <li><a href="#">Outils de conformité</a></li>
+          <li><a href="vitals.html">Intégration DME</a></li>
+        </ul>
+      </li>
+      <div class="menu"><a href="pricing.html">Tarification</a></div>
+    </ul>
+  </div>
+
+  <div class="sign">
+    <ul>
+      <li><a href="login.html" class="btn1">Se connecter</a></li>
+      <li><a href="register.html" class="btn2">S'inscrire</a></li>
+    </ul>
+  </div>
+</header>
+
+  <!-- debut section 1 -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Rencontrez Vos Patients de N'importe Où</h1>
+      <p>Une plateforme vidéo sécurisée et de haute qualité conçue pour les soins de santé modernes.</p>
+      <form id="contact-form-2" action="#" method="POST" name="form">
+        <div class="input-btn">
+          <input type="email" id="email" name="email" placeholder="Entrez votre email..." required />
+          <button type="submit" id="submit-btn-2" class="bt" href="register.html">Demander un essai</button>
+        </div>
+        <div id="message-status-2" style="margin-top: 10px; color: rgb(25, 45, 100);"></div>
+        <div class="stats">
+          <div class="div1">
+            <div class="stats-number">
+              <img src="images/heart.png" alt="">
+              <h1>+92%</h1>
+            </div>
+            <p>Satisfaction des patients</p>
+          </div>
+          <div class="div1">
+            <div class="stats-number">
+              <img src="images/horloge.png" alt="">
+              <h1>24/7</h1>
+            </div>
+            <p>Accès aux soins</p>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      document.getElementById("contact-form-2").addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message-status-2");
+        const btn = document.getElementById("submit-btn-2");
+
+        btn.disabled = true;
+        btn.innerHTML = "Vérification...";
+
+        try {
+          const response = await fetch("http://127.0.0.1:8080/vital/backend/config/api/check_email.php?email=" + encodeURIComponent(email), {
+            method: "GET"
+          });
+
+          const data = await response.json();
+
+          if (data.exists) {
+            message.style.color = "green";
+            message.textContent = "Compte trouvé. Redirection...";
+
+            setTimeout(() => {
+              window.location.href = "login.html";
+            }, 1000);
+          } else {
+            message.style.color = "orange";
+            message.textContent = "Aucun compte trouvé. Veuillez vous inscrire.";
+
+            setTimeout(() => {
+              window.location.href = "register.html";
+            }, 1000);
+          }
+        } catch (error) {
+          message.style.color = "red";
+          message.textContent = "Erreur serveur";
+        }
+
+        btn.disabled = false;
+        btn.textContent = "Demander un essai";
+      });
+    </script>
+
+    <div class="hero-image">
+      <img src="images/doctor-pictures.jpg" alt="Discussion vidéo avec un médecin" />
+      <div class="overlay">
+        <div class="content">
+          <div class="left-content">
+            <h4>Votre planning cette semaine</h4>
+            <div class="faces">
+              <img src="images/doctor-pictures.jpg" alt="" class="face1 img1">
+              <img src="images/doctor-pictures.jpg" alt="" class="face1 img2">
+              <img src="images/doctor-pictures.jpg" alt="" class="face1 img3">
+              <div class="face1 img5">+8</div>
+            </div>
+          </div>
+          <div class="right-content">
+            <div class="profil-image">
+              <img src="images/doctor-pictures.jpg" alt="Discussion vidéo avec un médecin" class="face1 img6">
+            </div>
+            <div class="block">
+              <div class="div">willam chole <p>Patient cardiaque</p></div>
+              <hr>
+              <div class="line-text">
+                <p>Date : </p>
+                <p>étape 12</p>
+              </div>
+              <div class="line-text">
+                <p>Heure :</p>
+                <p>10h00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- debut section 2 -->
+  <section class="brands">
+    <div class="mots">
+      <div class="M1">illumina</div>
+      <div class="M2">ORGANON</div>
+      <div class="M3">Humana</div>
+      <div class="M4">moderna</div>
+      <div class="M5">HOLOGIC</div>
+    </div>
+  </section>
+
+  <!-- debut section 3 -->
+  <section class="section3">
+    <div class="text">
+      <h6>• FONCTIONNALITÉS</h6>
+      <h2>Conçu pour l'avenir des</h2>
+      <h2>soins de santé modernes</h2>
+      <p>Découvrez une plateforme qui permet aux professionnels de santé<br>
+        de fournir des soins virtuels sécurisés, accessibles et de haute qualité.</p>
+      <p class="p"><a href="#">Commencez maintenant</a></p>
+    </div>
+
+    <div class="grid-paysages">
+      <div class="paysage-card">
+        <img src="images/imageune.jpg" alt="Suivi" class="background" />
+        <div class="overlay">
+          <h1>Suivi</h1>
+          <div class="description">
+            <div class="text-description">
+              <img src="images/Capture d’écran 2025-07-14 235344.png" alt="image coeur">
+              <div class="div">
+                <h4><span>Engagement des patients</span> <span>+78%</span></h4>
+                <p>Augmentation du taux de réponse des patients.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paysage-card">
+        <img src="images/police.jpg" alt="Sécurité" class="background" />
+        <div class="overlay">
+          <h1>SÉCURITÉ</h1>
+          <div class="description">
+            <div class="text-description">
+              <img src="images/Capture d’écran 2025-07-14 235137.png" alt="image coeur">
+              <div class="div">
+                <h4><span>Conforme HIPAA</span> <span>100%</span></h4>
+                <p>Protégé par un chiffrement de bout en bout.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paysage-card">
+        <img src="images/indemnite-mutuelle.jpg" alt="Dossiers" class="background" />
+        <div class="overlay">
+          <h1>DOSSIERS</h1>
+          <div class="description">
+            <div class="text-description">
+              <img src="images/Capture d’écran 2025-07-14 235524.png" alt="image coeur">
+              <div class="div">
+                <h4><span>Intégration DSE</span> <span>+120 cliniques</span></h4>
+                <p>Connecté à leurs systèmes existants.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paysage-card">
+        <img src="images/vaccin-bebe1.jpg" alt="Planification" class="background" />
+        <div class="overlay">
+          <h1>PLANIFICATION</h1>
+          <div class="description">
+            <div class="text-description">
+              <img src="images/Capture d’écran 2025-07-14 235724.png" alt="image coeur">
+              <div class="div">
+                <h4><span>Système de rendez-vous</span> <span>9 021</span></h4>
+                <p>Rendez-vous réservés les 30 derniers jours.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- debut section 4 -->
+  <section class="section4">
+    <div class="group">
+      <div class="motsection4">
+        <p>Soins virtuels</p>
+        <h1>Soins virtuels<br>sans limites</h1>
+      </div>
+      <div class="mots2section4">
+        <p>Les soins virtuels ne se limitent pas à la clinique. Avec notre appel vidéo sécurisé,<br>
+          vous pouvez soigner vos patients de n'importe où.</p>
+      </div>
+    </div>
+
+    <table class="table-responsive">
+      <tr>
+        <td>
+          <div><img src="images/icone1.png" alt=""></div>
+          Toutes les consultations et les données patients sont protégées.
+          Protégées par un chiffrement de bout en bout pour assurer une confidentialité totale.
+        </td>
+        <td>
+          <div><img src="images/icone2.png" alt=""></div>
+          Les patients peuvent facilement réserver, modifier et recevoir des rappels automatiques,
+          ce qui fait gagner du temps à tout le monde.
+        </td>
+        <td class="td3">
+          <div><img src="images/icone3.png" alt=""></div>
+          Offrir des consultations fluides et haute résolution.
+          Les médecins évaluent clairement où qu'ils soient.
+        </td>
+      </tr>
+      <tr>
+        <td class="borbas">
+          <div><img src="images/icone4.png" alt=""></div>
+          Les patients sont engagés avec des mises à jour instantanées, des résultats de tests et des rappels de rendez-vous automatiques.
+        </td>
+        <td class="borbas">
+          <div><img src="images/icone5.png" alt=""></div>
+          Que vous soyez médecin indépendant ou que vous gériez une clinique, notre plateforme s'adapte à votre flux de travail et évolue.
+        </td>
+        <td class="bor">
+          <div><img src="images/icone6.png" alt=""></div>
+          Utilisez-le sur mobile, tablette ou ordinateur — sans téléchargements, juste un accès simple et sécurisé pour vous et vos patients.
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- debut section 5 -->
+  <section class="languages">
+    <p>FAIT CONFIANCE PARTOUT DANS LE MONDE</p>
+    <h2>Parle toutes les langues,<br> depuis n'importe où</h2>
+    <p>Notre plateforme prend en charge les professionnels de santé et les patients<br>dans plus de 50 pays — comblant la distance avec des soins virtuels sécurisés et accessibles.</p>
+    <div class="flags">
+      <img src="images/capture-pays.png" alt="Drapeaux"/>
+    </div>
+  </section>
+
+  <!-- debut section 6 -->
+  <section class="metrics">
+    <div class="hm">
+      <p>IMPACT EN ACTION</p>
+      <h2>Propulser des soins de santé<br>plus intelligents, plus sûrs et évolutifs</h2>
+      <p>Résultats concrets de milliers de professionnels de santé<br>utilisant notre plateforme.</p>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <h3>87%</h3>
+        <p>Augmentation de la ponctualité aux rendez-vous après le passage à la planification et aux rappels automatisés.</p>
+        <a href="#">Lire l'étude de cas ↗</a>
+      </div>
+      <div class="metric-box">
+        <h3>120 jours</h3>
+        <p>Tous les patients post-opératoires ont été passés avec succès à un suivi numérique via notre plateforme.</p>
+        <a href="#">Lire l'étude de cas ↗</a>
+      </div>
+      <div class="metric-box">
+        <h3>4.8/5</h3>
+        <p>Note moyenne de satisfaction des patients sur plus de 10 000 visites virtuelles.</p>
+        <a href="#">Lire l'étude de cas ↗</a>
+      </div>
+      <div class="metric-box">
+        <h3>93%</h3>
+        <p>Des prestataires déclarent un enregistrement patient plus rapide après l'intégration de notre système de télésanté.</p>
+        <a href="#">Lire l'étude de cas ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- debut section 7 -->
+  <section class="cta">
+    <div class="conteneur-cta">
+      <div class="ph2">
+        <p>COMMENÇONS</p>
+        <h2>Prêt à transformer votre<br>expérience de soins virtuels ?</h2>
+      </div>
+      <div class="mesbotton">
+        <a class="btn" href="pricing.html">Voir les tarifs</a>
+        <a class="btnsecondary" href="demo.html">Demander une démo maintenant</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- pied de page -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h4 class="accordion-header">Pour les prestataires</h4>
+        <ul class="accordion-content">
+          <li>Consultation virtuelle</li>
+          <li>Messagerie patients</li>
+          <li>Planification télésanté</li>
+          <li>Surveillance à distance</li>
+          <li>Notes cliniques & historique</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4 class="accordion-header">Pour les cliniques</h4>
+        <ul class="accordion-content">
+          <li>Tableau de bord analytique</li>
+          <li>Planification multi-prestataires</li>
+          <li>Outils de conformité</li>
+          <li>Intégration DSE</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4 class="accordion-header">Entreprise</h4>
+        <ul class="accordion-content">
+          <li>Qui sommes-nous</li>
+          <li>Carrières</li>
+          <li>Recherche</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <ul>
+          <li class="dropdown">
+            <input type="checkbox" id="ENGLISH" class="dropdown-toggle" />
+            <label for="ENGLISH" class="dropbtn">
+              <h4><img src="images/internet.png" alt="int"> FRANÇAIS (FR)</h4>
+              <span class="arro"></span>
+            </label>
+            <ul class="dropdown-content">
+              <li><a href="#">France</a></li>
+              <li><a href="#">Canada</a></li>
+              <li><a href="#">Amérique</a></li>
+              <li><a href="#">États-Unis</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="footer-social">
+          <a href="#" aria-label="X"><i class="fab fa-xmark" aria-hidden="true"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Localisation"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Paiements"><i class="fas fa-dollar-sign" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; Vitaal 2025 <a href="#">Conditions d'utilisation</a> <a href="#">Politique de confidentialité</a> <a href="#">Cookies</a></p>
+      <p style="display: inline-block; font-size: 1.5em; margin: 0;"><a href="#">vitaal</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const headers = document.querySelectorAll(".accordion-header");
+
+      headers.forEach(header => {
+        header.addEventListener("click", () => {
+          const isActive = header.classList.contains("active");
+
+          // Ferme tout
+          headers.forEach(h => {
+            h.classList.remove("active");
+            const content = h.nextElementSibling;
+            if (content && content.classList.contains("accordion-content")) {
+              content.style.maxHeight = null;
+            }
+          });
+
+          if (!isActive) {
+            header.classList.add("active");
+            const content = header.nextElementSibling;
+            if (content && content.classList.contains("accordion-content")) {
+              content.style.maxHeight = content.scrollHeight + "px";
+            }
+          }
+        });
+      });
+    });
+  </script>
+
+  <script>
+    let lastScrollY = window.scrollY;
+    const header = document.getElementById('header');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > lastScrollY) {
+        // On scroll vers le bas → cacher le header
+        header.classList.add('hide');
+      } else {
+        // On scroll vers le haut → montrer le header
+        header.classList.remove('hide');
+      }
+      lastScrollY = window.scrollY;
+    });
+  </script>
+</body>
+</html>

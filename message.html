@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messagerie - Vital</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, rgb(17,93,90), rgb(17,93,90));
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 28px;
+}
+.container { width: 100%; max-width: 1100px; }
+.card { background: #fff; border-radius: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); overflow: hidden; }
+.card-header {
+  background: linear-gradient(135deg, rgb(17,93,90), rgb(17,93,90));
+  color: #fff; padding: 18px;
+  display:flex; justify-content: space-between; align-items: center;
+}
+.card-body { display:flex; gap:18px; padding:18px; flex-wrap:wrap; }
+.panel {
+  background: #fff; border-radius:8px; width: 320px; max-height: 74vh;
+  overflow:auto; padding:12px; box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+.panel h3 { font-size:15px; margin-bottom:10px; color:#222; display:flex; justify-content:space-between; align-items:center; }
+.filters { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+.filters input, .filters select { padding:8px 10px; border-radius:6px; border:1px solid #ddd; width:100%; }
+.conversations { display:flex; flex-direction:column; gap:8px; }
+.conv { padding:8px; border-radius:8px; border:1px solid #f0f0f0; cursor:pointer; display:flex; gap:8px; align-items:center; }
+.conv:hover { background:#f9f9f9; }
+.thread { flex:1; min-width: 360px; max-width: calc(100% - 360px); display:flex; flex-direction:column; max-height:74vh; }
+.thread-header { padding:8px 12px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.thread-body { flex:1; overflow:auto; padding:14px; background:linear-gradient(180deg,#fff,#fbfbfb); display:flex; flex-direction:column; gap:12px; }
+.composer { padding:12px; border-top:1px solid #eee; display:flex; gap:8px; align-items:flex-end; }
+.composer textarea { flex:1; min-height:56px; resize:vertical; padding:10px; border-radius:8px; border:1px solid #ddd; font-size:14px; }
+.btn { padding:10px 14px; border-radius:8px; border:none; color:#fff; background:linear-gradient(135deg, rgb(17,93,90), rgb(17,93,90)); cursor:pointer; font-weight:600; display:inline-flex; gap:8px; align-items:center; }
+.btn.secondary { background:#666; }
+.msg { max-width:78%; padding:10px 12px; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.04); }
+.msg.moi { margin-left:auto; background: linear-gradient(135deg,#e6fff3,#bff0d3); text-align:right; }
+.msg.autre { margin-right:auto; background:#fff; border:1px solid #f0f0f0; text-align:left; }
+.msg .time { display:block; font-size:12px; color:#666; margin-top:6px; }
+.msg .meta { font-size:13px; font-weight:700; margin-bottom:6px; color:#222; }
+.attachment { display:block; margin-top:8px; font-size:13px; color:#0b66c3; text-decoration:none; }
+.empty { color:#666; font-size:14px; padding:18px; text-align:center; }
+@media (max-width: 900px) { .card-body { flex-direction:column; } .panel { width:100%; max-width:100%; order:2; } .thread { max-width:100%; order:1; } }
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fas fa-comments"></i> Messagerie</h2>
+      <button class="btn" id="btnRafraichir"><i class="fas fa-sync"></i> Rafraîchir</button>
+    </div>
+
+    <div class="card-body">
+      <aside class="panel">
+        <h3>Conversations <span class="muted" id="compteurConv">0</span></h3>
+        <div class="filters">
+          <input id="filtre_expediteur" placeholder="Votre identifiant" />
+          <input id="filtre_destinataire" placeholder="Identifiant destinataire" />
+          <button class="btn secondary" id="btnLister">Lister</button>
+        </div>
+        <div class="conversations" id="listeConversations">
+          <div class="empty">Aucune conversation disponible</div>
+        </div>
+      </aside>
+
+      <section class="thread">
+        <div class="thread-header">
+          <div>
+            <strong id="titreFil">Sélectionnez une conversation</strong>
+            <div class="muted" id="sousTitreFil">—</div>
+          </div>
+          <div class="thread-actions">
+            <button class="btn secondary" id="btnMarquerLu">Marquer lu</button>
+            <button class="btn secondary" id="btnSupprimerTout">Supprimer tout</button>
+          </div>
+        </div>
+
+        <div class="thread-body" id="corpsFil" tabindex="0">
+          <div class="empty" id="videFil">Sélectionnez une conversation à gauche</div>
+        </div>
+
+        <form id="formComposer" class="composer" style="display:none;">
+          <input type="hidden" id="id_expediteur" />
+          <input type="hidden" id="id_destinataire" />
+          <textarea id="contenu" placeholder="Écrire un message..."></textarea>
+          <button class="btn" id="btnEnvoyer"><i class="fas fa-paper-plane"></i> Envoyer</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const utilisateur = JSON.parse(localStorage.getItem("utilisateur"));
+  if(!utilisateur){
+    alert("Vous devez être connecté pour accéder à la messagerie.");
+    window.location.href="login.html";
+    return;
+  }
+
+  const API = "http://127.0.0.1:8080/vital/backend/config/api/messages.php";
+
+  const filtre_expediteur = document.getElementById("filtre_expediteur");
+  const filtre_destinataire = document.getElementById("filtre_destinataire");
+
+  const listeConversations = document.getElementById("listeConversations");
+  const compteurConv = document.getElementById("compteurConv");
+
+  const titreFil = document.getElementById("titreFil");
+  const sousTitreFil = document.getElementById("sousTitreFil");
+  const corpsFil = document.getElementById("corpsFil");
+  const videFil = document.getElementById("videFil");
+
+  const formComposer = document.getElementById("formComposer");
+  const input_expediteur = document.getElementById("id_expediteur");
+  const input_destinataire = document.getElementById("id_destinataire");
+  const textarea_contenu = document.getElementById("contenu");
+
+  filtre_expediteur.value = utilisateur.id_utilisateur;
+  input_expediteur.value = utilisateur.id_utilisateur;
+
+  function echappeHtml(texte){
+    return String(texte||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  async function listerConversations(){
+    const expediteur = filtre_expediteur.value.trim();
+    const destinataire = filtre_destinataire.value.trim();
+    if(!expediteur){
+      listeConversations.innerHTML='<div class="empty">Votre identifiant est requis</div>';
+      return;
+    }
+    try{
+      const params = new URLSearchParams();
+      params.append("id_expediteur", expediteur);
+      if(destinataire) params.append("id_destinataire", destinataire);
+
+      const res = await fetch(API+"?"+params.toString());
+      const data = await res.json();
+
+      if(!data.length){
+        listeConversations.innerHTML='<div class="empty">Aucune conversation trouvée</div>';
+        compteurConv.textContent="0";
+        return;
+      }
+
+      compteurConv.textContent = data.length;
+      listeConversations.innerHTML="";
+
+      const dejaAjoute = new Set();
+      data.forEach(item=>{
+        const autreId = String(item.id_expediteur)===String(utilisateur.id_utilisateur)? item.id_destinataire : item.id_expediteur;
+        if(dejaAjoute.has(autreId)) return;
+        dejaAjoute.add(autreId);
+        const nom = String(item.id_expediteur)===String(utilisateur.id_utilisateur)? item.nom_destinataire : item.nom_expediteur;
+        const dernier = item.date_envoi || "";
+        const div = document.createElement("div");
+        div.className="conv";
+        div.innerHTML = `<div style="flex:1"><div class="meta">${echappeHtml(nom||("ID:"+autreId))}</div><div class="muted">ID: ${echappeHtml(autreId)} • ${echappeHtml(dernier)}</div></div>`;
+        div.addEventListener("click",()=>ouvrirConversation(utilisateur.id_utilisateur, autreId, nom));
+        listeConversations.appendChild(div);
+      });
+    }catch(err){
+      listeConversations.innerHTML=`<div class="empty">${echappeHtml(err.message||"Erreur chargement")}</div>`;
+    }
+  }
+
+  async function ouvrirConversation(id_exp, id_dest, nom=null){
+    input_expediteur.value = id_exp;
+    input_destinataire.value = id_dest;
+    titreFil.textContent = nom?nom:"Conversation ID:"+id_dest;
+    sousTitreFil.textContent="Utilisateur "+id_exp+" ↔ "+id_dest;
+    formComposer.style.display="block";
+    textarea_contenu.value="";
+    corpsFil.innerHTML="";
+    fetchFil(id_exp,id_dest);
+    if(window.polling) clearInterval(window.polling);
+    window.polling = setInterval(()=>fetchFil(id_exp,id_dest),3000);
+  }
+
+  async function fetchFil(id_exp,id_dest){
+    try{
+      const url = API+"?id_expediteur="+encodeURIComponent(id_exp)+"&id_destinataire="+encodeURIComponent(id_dest);
+      const res = await fetch(url);
+      const data = await res.json();
+      renderFil(data);
+    }catch(err){
+      corpsFil.innerHTML=`<div class="empty">${echappeHtml(err.message||"Impossible de charger la conversation")}</div>`;
+    }
+  }
+
+  function renderFil(messages){
+    corpsFil.innerHTML="";
+    if(!messages||!messages.length){ corpsFil.appendChild(videFil); return; }
+    messages.forEach(m=>{
+      const moi = String(m.id_expediteur)===String(input_expediteur.value);
+      const wrap = document.createElement("div");
+      wrap.style.display="flex";
+      wrap.style.flexDirection="column";
+      wrap.style.alignItems=moi?"flex-end":"flex-start";
+      const bubble = document.createElement("div");
+      bubble.className="msg "+(moi?"moi":"autre");
+      if(!moi) bubble.insertAdjacentHTML("afterbegin", `<div class="meta">${echappeHtml(m.nom_expediteur||("ID:"+m.id_expediteur))}</div>`);
+      bubble.insertAdjacentHTML("beforeend", `<div class="text">${echappeHtml(m.contenu||"")}</div>`);
+      if(m.chemin_piece_jointe){
+        const a = document.createElement("a");
+        a.href=m.chemin_piece_jointe; a.target="_blank"; a.className="attachment"; a.textContent="Voir la pièce jointe";
+        bubble.appendChild(a);
+      }
+      bubble.insertAdjacentHTML("beforeend", `<span class="time">${echappeHtml(m.date_envoi||"")} ${m.lu==1?'• lu':''}</span>`);
+      wrap.appendChild(bubble);
+      corpsFil.appendChild(wrap);
+    });
+    corpsFil.scrollTop = corpsFil.scrollHeight;
+  }
+
+  formComposer.addEventListener("submit", e=>{
+    e.preventDefault();
+    const formData = {id_expediteur:input_expediteur.value, id_destinataire:input_destinataire.value, contenu:textarea_contenu.value.trim()};
+    if(!formData.id_expediteur || !formData.id_destinataire || !formData.contenu){ alert("Tous les champs sont requis."); return; }
+    envoyerMessage(formData);
+  });
+
+  async function envoyerMessage(formData){
+    try{
+      const res = await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(formData)});
+      const json = await res.json();
+      if(!res.ok||!json.success) throw new Error(json.message||"Erreur lors de l'envoi du message");
+      fetchFil(formData.id_expediteur, formData.id_destinataire);
+      textarea_contenu.value="";
+    }catch(err){ alert(err.message||"Erreur lors de l'envoi"); }
+  }
+
+  document.getElementById("btnLister").addEventListener("click", listerConversations);
+  document.getElementById("btnRafraichir").addEventListener("click", ()=>{ if(input_expediteur.value && input_destinataire.value) fetchFil(input_expediteur.value,input_destinataire.value); else listerConversations(); });
+
+  if(filtre_expediteur.value.trim()) listerConversations();
+  window.addEventListener("beforeunload",()=>{ if(window.polling) clearInterval(window.polling); });
+
+});
+</script>
+</body>
+</html>

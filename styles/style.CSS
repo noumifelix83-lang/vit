@@ -1,0 +1,625 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:  "Open Sans", sans-serif;
+}
+
+
+
+
+.navbar .dropdown {
+  position: relative;
+  /* nos li en position relative */
+}
+.navbar .dropdown-toggle {
+  display: none;
+  /* pour retirer les case a caucher */
+}
+/* pour enlever la case a caucher a notre imput */
+.navbar .dropbtn {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  
+  /* pour la couleur des element de ma liste */
+}
+.navbar .arrow {
+  margin-left: 6px;
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-right: 2px solid rgb(210,242,242);
+  border-bottom: 2px solid rgb(210,242,242);
+  transform: rotate(45deg);
+  transition: transform 0s cubic-bezier();
+  /* vertical-align: middle; */
+  /* pour aspert de mon botton la couleur la taille de la fleche */
+}
+.navbar .dropdown-toggle:checked + .dropbtn .arrow {
+  transform: rotate(-135deg);
+/* pour  la rotation rapide */
+
+}
+.navbar .dropdown-content {
+  
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: rgb(17,93,90);
+  min-width: 180px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-radius: 8px;
+  flex-direction: column;
+  padding: 10px 0;
+  /* nos different ul en position absolut */
+}
+.navbar .dropdown-toggle:checked ~ .dropdown-content {
+  display: flex;
+}
+.navbar .dropdown-content li {
+  width: 100%;
+}
+.navbar .dropdown-content a {
+  color: rgb(210,242,242);
+  padding: 8px 20px;
+  display: block;
+  font-size: 14px;
+  text-decoration: none;
+
+}
+.navbar .dropdown-content a:hover {
+  background-color: rgb(201,232,158);
+  color :rgb(109,157,115);
+}
+/* .navbar .dropdown:hover .dropdown-content,
+.navbar .dropdown:focus-within .dropdown-content {
+  display: none !important;
+} */
+/* Dropdown styles for header navigation */
+.navbar .dropdown {
+  position: relative;
+}
+
+.navbar .dropbtn {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: rgb(187,224,224);
+  font-size: 14px;
+  padding: 0;
+}
+
+.navbar .arrow {
+  margin-left: 5px;
+  font-size: 10px;
+}
+
+.navbar .dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: rgb(17,93,90);
+  min-width: 180px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-radius: 8px;
+  z-index: 100;
+  flex-direction: column;
+  padding: 10px 0;
+  /* nos li en position
+  abs  */
+}
+
+
+
+.navbar .dropdown-content li {
+  width: 100%;
+}
+
+.navbar .dropdown-content a {
+  color: rgb(210,242,242);
+  padding: 8px 20px;
+  display: block;
+  font-size: 14px;
+  text-decoration: none;
+
+}
+
+.navbar .dropdown-content a {
+  
+  color: rgb(210,242,242);
+  /* pour la tarification sa coleure */
+}
+
+.navbar a {
+  text-decoration: none ;
+  color: rgb(210,242,242) ;
+  font-size: 14px;
+}
+/* debut du header */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: rgb(17,93,90);
+  border-bottom: 1px solid rgba(236, 236, 236, 0.61);
+
+
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+   
+    transition: ease-in-out 0.5s;
+
+  /* grande div qui a tut mes elements */
+}
+.hide {
+    transition: ease-in-out 0.5s;
+    transform: translateY(-100%);
+}
+
+.navbar .nav-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  /* div qui contient les element de ma premierel iste  */
+  
+}
+
+.navbar .logo{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  /* pour mon logo */
+}
+
+.navbar .logo img {
+  height: 30px;
+}
+
+.navbar .logo h1 {
+  color: rgb(208,249,176);
+  font-size: 25px;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar .dropdown  .menu:hover ul{
+ 
+    opacity: 1;
+    transform: translateX(0%);
+    transition: ease-in-out 0.5s;
+
+}
+
+.navbar .btn1 {
+  background-color:rgb(254,254,252);
+  color: rgb(88,89,84);
+  padding: 8px 14px;
+  border-radius: 20px;
+}
+
+.navbar .btn2 {
+  background-color: rgb(201,232,158);
+  color :rgb(109,157,115);
+  padding: 8px 14px;
+  border-radius: 20px;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* --- Section Footer --- */
+/* debut du footer */
+footer {
+  background-color: rgb(17,17,17);
+  color: white;
+ padding-left: 90px;
+  padding-right: 70px;
+  padding-top: 50px;
+  padding-bottom: 10px;
+}
+
+.footer-grid {
+  display: flex;
+  gap:50px;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+footer .footer-bottom img{
+  height: 200px;
+  object-fit: cover;
+}
+
+
+
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.footer-grid h4 {
+  color: #fff;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+.footer-grid ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-grid li {
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: 0.98rem;
+}
+.footer-social {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.footer-social a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+.footer-social img,
+.footer-social i {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-size: 1rem;
+  color: #fff;
+  flex-wrap: wrap;
+  text-align: end;
+}
+
+
+
+.footer-bottom a {
+  color: #fff;
+  text-decoration: none;
+  list-style: none;
+  margin: 0 6px;
+  flex-wrap: wrap;
+  text-align: end;
+}
+
+/* Navbar Responsive */
+@media screen and (max-width: 1024px) {
+  .navbar {
+    flex-direction:row;
+ 
+
+  
+    gap: 1px;
+  }
+
+  .navbar .nav-list {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2px;
+   
+  }
+
+  .navbar ul {
+    flex-direction: column;
+justify-content: space-between;
+    gap: 2px;
+  }
+
+  .navbar .btn1,
+  .navbar .btn2 {
+    display: flex;
+flex-direction: column;
+justify-content: center;
+    font-size: 14px;
+    padding: auto;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+
+  .navbar .logo h1 {
+    font-size: 20px;
+  }
+
+  .navbar .nav-list {
+    gap: 20px;
+  }
+
+  .navbar a {
+    font-size: 13px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .navbar {
+ 
+gap: 70px;
+   display: flex;
+    justify-content: space-between;
+
+  }
+
+  .navbar .logo,h1 {
+
+    display: flex;
+    justify-content: space-between;
+ 
+  }
+
+
+
+  .navbar .btn1,
+  .navbar .btn2 {
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+  }
+}
+/* Footer Responsive */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.footer-section h4 {
+  cursor: pointer;
+}
+.footer-bottom {
+   display: flex;
+    flex-direction: row;
+    align-items:first baseline;
+    justify-content: center;
+  }
+
+
+/* --- MOBILE STYLES --- */
+@media screen and (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .accordion-header::after {
+    content: "+";
+    float: right;
+    font-weight: bold;
+    transition: transform 0.3s;
+  }
+
+  .accordion-header.active::after {
+    content: "-";
+  }
+
+  .accordion-header.active + .accordion-content {
+    max-height: 500px; /* Large enough to contain content */
+
+  }
+}
+
+/* --- Responsive: très petit écran (≤320px) --- */
+@media screen and (max-width: 320px) {
+  .footer-bottom {
+    font-size: 0.65rem;
+    gap: 6px;
+    padding: 10px 6px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-bottom a {
+    font-size: 500px;
+    margin: 2px;
+  }
+
+
+
+  .footer-text {
+    font-size: 0.65rem;
+    text-align: center;
+  }
+}
+
+
+ .footer-section .dropdown {
+  position: relative;
+  /* nos li en position relative */
+}
+ .footer-section .dropdown .dropdown-toggle {
+  display: none;
+  /* pour retirer les case a caucher */
+}
+/* pour enlever la case a caucher a notre imput */
+ .footer-section .dropdown .dropbtn {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  padding: 0;
+  /* pour la couleur des element de ma liste */
+}
+  .footer-section .dropdown .dropbtn .arro   {
+  margin-left: 7px;
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-right: 2px solid rgb(210,242,242);
+  border-bottom: 2px solid rgb(210,242,242);
+
+ transform: rotate(45deg);
+  transition: transform 0s cubic-bezier();
+  /* vertical-align: middle; */
+  /* pour aspert de mon botton la couleur la taille de la fleche */
+}
+  .footer-section  .dropdown .dropdown-toggle:checked + .dropbtn .arro {
+
+  transform: rotate(-135deg);
+/* pour  la rotation rapide */
+
+}
+
+  .footer-section .dropdown  .dropdown-content {
+  
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: rgb(255, 255, 255);
+  min-width: 180px;
+  box-shadow: 0 2px 8px rgba(255, 254, 254, 0.08);
+  border-radius: 8px;
+  flex-direction: column;
+  padding: 10px 0;
+  z-index: 100px;
+  /* nos different ul en position absolut */
+}
+
+  .footer-section .dropdown .dropdown-content li {
+  width: 100%;
+}
+ .footer-section .dropdown .dropdown-content a {
+  color: rgb(0, 0, 0);
+  padding: 8px 20px;
+  display: block;
+  font-size: 14px;
+  text-decoration: none;
+
+}
+ .footer-section .dropdown-content a:hover {
+  background-color: rgb(109,157,115);
+  color : rgb(0, 0, 0);
+}
+
+ .footer-section   .dropdown-content {
+    display: flex;
+}
+ .footer-section .dropdown-toggle:checked~.dropdown-content {
+  display: flex;
+}
+/* Dropdown styles for header navigation */
+.navbar .dropdown {
+  position: relative;
+}
+
+ .footer-section .dropbtn {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: rgb(187,224,224);
+  font-size: 14px;
+  padding: 0;
+}
+
+ .footer-section .arrow {
+  margin-left: 5px;
+  font-size: 10px;
+}
+
+ .footer-section .dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: rgb(17,93,90);
+  min-width: 180px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-radius: 8px;
+  /* z-index: 100; */
+  flex-direction: column;
+  padding: 10px 0;
+  /* nos li en position
+  abs  */
+}
+
+
+
+ .footer-section .dropdown-content li {
+  width: 100%;
+}
+
+ .footer-section .dropdown-content a {
+  color: rgb(210,242,242);
+  padding: 8px 20px;
+  display: block;
+  font-size: 14px;
+  text-decoration: none;
+
+}
+
+ .footer-section .dropdown-content a {
+  
+  color: rgb(210,242,242);
+  /* pour la tarification sa coleure */
+}
+
+ .footer-section a {
+  text-decoration: none ;
+  color: rgb(210,242,242) ;
+  font-size: 14px;
+}

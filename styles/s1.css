@@ -1,0 +1,357 @@
+
+/* debut section1 */
+.hero {
+  display: flex;
+  /* pour rendre mes elements flexible a l'horizentale  */
+  background-color: rgb(17,93,90);
+  /* poor la coleur de fond ma section1 */
+  align-items: center;
+  /* pour aligner mes element au centre a la verticale */
+  gap: 50px;
+  /* pour laisser un espace entr mes elements notament mon text et mon heros */
+  justify-content: space-around;
+  /* mes element s'etire bien sur axe et garde le meme ecart a gauche et a droite de ma section */
+  min-height: 100vh;
+  /* pour la hauteur minimale de ma section */
+ min-width: 100%;
+ /* pour la largeur minimale de ma section */
+  padding: 126px;
+  padding-top: 10px;
+  /* pour ecart interieures a haut en baset a gauche de ma section */
+}
+
+.hero .hero-text {
+  max-width: 40%;
+  /* pour la largeur maximae de mon texte */
+}
+
+.hero-text h1 {
+  font-size: 60px;
+  font-weight: 500;
+  color: white;
+  line-height: 75px;
+  /* pour le fonds le gras la coleur de mon texte et la hauteur des differente ligne de mon texte */
+  text-transform: capitalize;
+/* toute les premieres lettre de mes textes en majuscule */
+  padding-right: 40px;
+  margin-bottom: 30px;
+  /* pour ecart entre tout mes element en haut et en bas */
+}
+
+.hero .hero-text p {
+  color: white;
+  font-weight: 300px;
+  margin-bottom: 30px;
+  word-spacing: 2px;
+  /* pour ecart  entre les differente lettre de mon paragraphe */
+  opacity: 90%;
+  /* pour rendre le paragraphe transparent */
+}
+
+.hero .hero-text .input-btn {
+  background-color: rgba(255, 255, 255, 0.116);
+  border-radius: 50px;
+  padding: 3px;
+  /* pour la interieur en haut et adroite de mon input-btn */
+  display: flex;
+  justify-content: space-between;
+
+  align-items: center;
+  /* pour aligner le texte au centre */
+}
+
+.hero-text .bt {
+  background-color:rgb(208,249,176);;
+  color: rgb(17,93,90);
+  padding: 20px 20px;
+  border-radius: 50px;
+  border: none;
+  text-wrap: nowrap;
+  display: block;
+  font-size: 15px;
+}
+
+.hero .hero-text input {
+  background-color: transparent;
+  border: none;
+  width: 100%;
+  
+  display: block;
+  font-size: 15px;
+  padding-left: 20px;
+  /* mage interieure a gauche de note input */
+  color: white ;
+/* coleure de texte de notre input */
+  font-size: 20px;
+  /* taile du texte de input */
+
+  outline: none;
+
+}
+
+
+.hero .hero-text input::placeholder {
+  color: white;
+  border: none;
+  /* au survole de notre imput il aura une coleure blanche */
+}
+
+
+.hero .hero-text .stats {
+  display: flex;
+  padding-top: 50px;
+  gap: 200px;
+  /* pour espace entre mes chiffre */
+}
+
+.hero .hero-text .stats .stats-number {
+  display: flex;
+  align-items: center;
+  margin: 0px;
+
+}
+
+.hero .hero-text .stats .stats-number img {
+  height: fit-content;
+}
+
+.hero .hero-text .stats h1 {
+  font-size: 30px;
+  padding: 0px;
+  margin: 0px;
+}
+
+
+.hero .hero-text .stats p {
+  font-size: 14px;
+}
+
+.hero-image {
+  position: relative;
+  max-width: fit-content;
+}
+
+
+.hero-image img{
+  max-height: 600px;
+  border-radius: 30px;
+}
+
+.hero .hero-image .overlay {
+  background-color: rgba(245, 239, 239, 0.1);
+  border-radius: 30px;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+  bottom: 0px;
+  display: flex;
+  padding: 40px;
+  align-items: flex-end;
+}
+
+.overlay .content {
+  display: flex;
+  background-color: white;
+  padding:10PX;
+  max-width: fit-content;
+
+  gap: 10px;
+  border-radius: 20px;
+  justify-content: space-between;
+
+}
+
+.hero .left-content {
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 40%;
+
+}
+
+.hero .left-content .faces {
+  position: relative;
+  max-width: fit-content;
+  max-height: fit-content;
+}
+
+
+.hero .overlay .face1 {
+  height: 20px;
+  width: 20px;
+  border-radius: 100px;
+  position: absolute;
+  bottom: 0px;
+}
+
+.hero .overlay .img2 {
+  left: 20px;
+}
+.hero .overlay .img3 {
+  left: 40px;
+}
+
+
+.hero .overlay .img5 {
+  left: 60px;
+  background: rgb(17,93,90);
+  color: white;
+}
+
+
+ .hero .right-content{
+  background-color: rgb(17,93,90);  
+  width: 50%;
+  border-radius: 15px;
+  padding: 5px;
+  font-size: 12px;
+}
+
+.hero .right-content .block{
+  background-color: white;  
+  border-radius: 15px;
+  padding: 5px;
+  margin-top: 30px;
+  padding-top: 10px;
+}
+
+.hero .right-content .profil-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero .right-content .profil-image .img6 {
+  bottom: -40px;
+  height: 30px;
+  width: 30px;
+}
+
+.hero .right-content .block{
+  padding: 15px;
+}
+
+.hero .block .div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.hero .block .line-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+@media screen and (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+    padding: 60px 20px;
+    gap: 2px;
+    min-height: auto;
+  }
+
+  .hero .hero-text {
+    max-width: 100%;
+    text-align: center;
+    margin-bottom: 5px;
+  }
+
+  .hero-text h1 {
+    font-size: 40px;
+    line-height: 50px;
+    padding:  0px;
+  }
+
+  .hero .hero-text p {
+    font-size: 16px;
+    line-height: 24px;
+    opacity: 0.85;
+    padding:  0px;
+  }
+
+  .hero .hero-text .input-btn {
+    flex-direction: column;
+    padding: 10px 0;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .hero-text .bt {
+ 
+      background-color:rgb(208,249,176);;
+  color: rgb(17,93,90);
+  padding: 20px 20px;
+  border-radius: 50px;
+  border: none;
+  text-wrap: nowrap;
+  display: block;
+  font-size: 15px;
+  width: 90%;
+  }
+
+  .hero .hero-text input {
+    width: 90%;
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  .hero .hero-text .stats {
+    flex-wrap: wrap;
+    gap: 2px;
+    justify-content: center;
+  }
+
+  .hero .hero-image {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero-image img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+  }
+
+  .hero .hero-image .overlay {
+    flex-direction: column;
+    align-items: center;
+    padding-top: 130px;
+
+  }
+
+  .overlay .content {
+    flex-direction: row;
+    text-align: center;
+    width: 100%;
+  }
+
+  
+  .hero .right-content {
+    width: 100%;
+    padding: 1px;
+  }
+
+  .hero .right-content {
+    font-size: 12px;
+  }
+.hero .left-content h4{
+
+  margin-bottom: 40px;
+
+}
+  .hero .right-content .block {
+    margin-top: 24px;
+  }
+
+  .hero .block .line-text {
+    flex-direction: row;
+    gap: 0px;
+  }
+}

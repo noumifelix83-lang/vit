@@ -1,0 +1,147 @@
+/* 
+  .contact-form {
+    background-color: rgb(33,105,97);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 20px rgb(125,179,138);
+    max-width: 500px;
+    margin: 20px auto;
+  }
+
+  .contact-form h2 {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid  rgb(214,253,180);
+    border-radius: 4px;
+    font-size: 16px;
+  }
+
+  .contact-form button {
+    width: 100%;
+    padding: 10px;
+    background-color: rgb(125,179,138);
+    border: none;
+    border-radius: 5px;
+    color: rgb(214,253,180);
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .contact-form button:hover {
+    background-color: #004d3d;
+  }
+  @media screen and (max-width: 1024px) {
+  .contact-form {
+    padding: 20px 30px;
+    max-width: 90%;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 15px;
+    padding: 10px;
+  }
+
+  .contact-form button {
+    font-size: 15px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .contact-form {
+    padding: 20px;
+    max-width: 95%;
+  }
+
+  .contact-form h2 {
+    font-size: 20px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .contact-form button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .contact-form {
+    padding: 15px;
+  }
+
+  .contact-form h2 {
+    font-size: 18px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .contact-form button {
+    font-size: 13px;
+    padding: 10px;
+  }
+}/* Stylisation du formulaire et bouton */
+/* 
+#contact-form input,
+#contact-form textarea {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+#submit-btn {
+  padding: 10px 16px;
+  background-color: #004d3d;
+  color: rgb(208,249,176);
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Désactive et grise le bouton pendant le chargement */
+/* #submit-btn:disabled {
+  background-color: #7f8c8d;
+  cursor: not-allowed;
+} */
+
+/* Conteneur pour aligner spinner et texte */
+/* .button-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+} */
+
+/* Définition du spinner */
+/* .spinner {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: rgb(33, 106, 162);
+  border-radius: 100%;
+  width: 18px;
+  height: 18px;
+  animation: spin 0.8s linear infinite;
+} */
+
+/* Animation de rotation */
+/* @keyframes spin {
+  to { transform: rotate(360deg); }
+}
+ */  

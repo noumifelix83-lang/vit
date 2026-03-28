@@ -1,0 +1,59 @@
+# ============================================
+# .htaccess - Configuration de sécurité
+# Dossier: uploads
+# ============================================
+
+# Désactiver l'accès direct aux fichiers PHP
+<FilesMatch "\.php$">
+    Deny from all
+</FilesMatch>
+
+# Autoriser les fichiers autorisés
+<Files "index.php">
+    Allow from all
+</Files>
+
+# Désactiver l'exécution de scripts
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+# Autres langages de script
+AddHandler cgi-script .php .phtml .php3 .php4 .php5 .php6 .shtml .pl .py .jsp .asp .sh .cgi
+
+# Prévenir l'accès aux fichiers sensibles
+<FilesMatch "^\.">
+    Deny from all
+</FilesMatch>
+
+# Prévenir le listage du répertoire
+Options -Indexes
+
+# Redirection HTTPS (optionnel)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Limite de taille de téléchargement (Apache 2.4.49+)
+# LimitRequestBody 5242880
+
+# Activer la compression gzip
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Cache headers
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType application/pdf "access plus 1 month"
+</IfModule>
+
+# Protection contre les attaques XSS
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>

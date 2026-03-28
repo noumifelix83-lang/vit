@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Dossiers Médicaux - VITAL</title>
+    <link rel="stylesheet" href="styles/s*.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="barre-navigation">
+        <div class="conteneur-navigation">
+            <h1 class="titre-logo">VITAL</h1>
+            <nav class="navigation-principale">
+                <a href="index.html" class="lien-navigation">Accueil</a>
+                <a href="appointments.html" class="lien-navigation">Rendez-vous</a>
+                <a href="consultations.html" class="lien-navigation">Consultations</a>
+                <a href="disponibilites.html" class="lien-navigation">Disponibilités</a>
+                <a href="ordonnances.html" class="lien-navigation">Ordonnances</a>
+                <a href="dossiers_medicaux.html" class="lien-navigation actif">Dossiers Médicaux</a>
+                <a href="login.html" class="lien-navigation">Connexion</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteneur-principal">
+        <section class="section-gestion">
+            <h2>Gestion des Dossiers Médicaux</h2>
+            
+            <form id="formulaire-dossier" enctype="multipart/form-data">
+                <div class="groupe-champ">
+                    <label for="id_consultation">Consultation associée :</label>
+                    <select id="id_consultation" name="id_consultation" required>
+                        <option value="">Sélectionnez une consultation</option>
+                    </select>
+                </div>
+                
+                <div class="groupe-champ">
+                    <label for="type_dossier">Type de dossier :</label>
+                    <select id="type_dossier" name="type_dossier" required>
+                        <option value="radio">Radiographie</option>
+                        <option value="analyse">Analyse sanguine</option>
+                        <option value="consultation">Rapport de consultation</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                
+                <div class="groupe-champ">
+                    <label for="titre">Titre :</label>
+                    <input type="text" id="titre" name="titre" required>
+                </div>
+                
+                <div class="groupe-champ">
+                    <label for="description">Description :</label>
+                    <textarea id="description" name="description" rows="4"></textarea>
+                </div>
+                
+                <div class="groupe-champ">
+                    <label for="fichier">Fichier :</label>
+                    <input type="file" id="fichier" name="fichier" accept=".pdf,.jpg,.png,.doc,.docx" required>
+                </div>
+                
+                <button type="submit" class="bouton-principal">Ajouter Dossier</button>
+            </form>
+            
+            <table id="table-dossiers" class="table-gestion">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Médecin</th>
+                        <th>Type</th>
+                        <th>Titre</th>
+                        <th>Description</th>
+                        <th>Fichier</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Les dossiers seront chargés ici -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        const apiUrl = 'backend/dossiers_medicaux.php';
+
+        // Charger les consultations pour le select
+        async function chargerConsultations() {
+            try {
+                const response = await fetch('backend/consultations.php');
+                const consultations = await response.json();
+                const select = document.getElementById('id_consultation');
+                consultations.forEach(consultation => {
+                    const option = document.createElement('option');
+                    option.value = consultation.id;
+                    option.textContent = `Consultation ${consultation.id} - ${consultation.patient_nom} (${consultation.date_consultation})`;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Erreur lors du chargement des consultations:', error);
+            }
+        }
+
+        // Charger les dossiers médicaux
+        async function chargerDossiers() {
+            try {
+                const response = await fetch(apiUrl);
+                const dossiers = await response.json();
+                const tbody = document.querySelector('#table-dossiers tbody');
+                tbody.innerHTML = '';
+                dossiers.forEach(dossier => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${dossier.id}</td>
+                        <td>${dossier.patient_nom}</td>
+                        <td>${dossier.medecin_nom}</td>
+                        <td>${dossier.type_dossier}</td>
+                        <td>${dossier.titre}</td>
+                        <td>${dossier.description}</td>
+                        <td><a href="${dossier.chemin_fichier}" target="_blank">Voir</a></td>
+                        <td><button onclick="supprimerDossier(${dossier.id})" class="bouton-supprimer">Supprimer</button></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Erreur lors du chargement des dossiers:', error);
+            }
+        }
+
+        // Ajouter un dossier
+        document.getElementById('formulaire-dossier').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (result.success) {
+                    alert('Dossier ajouté avec succès !');
+                    e.target.reset();
+                    chargerDossiers();
+                } else {
+                    alert('Erreur: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Erreur lors de l\'ajout:', error);
+            }
+        });
+
+        // Supprimer un dossier
+        async function supprimerDossier(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce dossier ?')) {
+                try {
+                    const response = await fetch(`${apiUrl}?id=${id}`, {
+                        method: 'DELETE'
+                    });
+                    const result = await response.json();
+                    if (result.success) {
+                        alert('Dossier supprimé !');
+                        chargerDossiers();
+                    } else {
+                        alert('Erreur: ' + result.message);
+                    }
+                } catch (error) {
+                    console.error('Erreur lors de la suppression:', error);
+                }
+            }
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            chargerConsultations();
+            chargerDossiers();
+        });
+    </script>
+</body>
+</html>

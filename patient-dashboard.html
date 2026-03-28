@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - Vital Télémédecine</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h1><i class="fas fa-heartbeat"></i> Vital</h1>
+      <p class="subtitle">Télémédecine</p>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="#" class="nav-link active" data-section="dashboard"><i class="fas fa-home"></i> Accueil</a></li>
+        <li><a href="#" class="nav-link" data-section="appointments"><i class="fas fa-calendar-check"></i> Rendez-vous</a></li>
+        <li><a href="#" class="nav-link" data-section="vitals"><i class="fas fa-chart-line"></i> Mes Signes Vitaux</a></li>
+        <li><a href="#" class="nav-link" data-section="consultations"><i class="fas fa-stethoscope"></i> Consultations</a></li>
+        <li><a href="#" class="nav-link" data-section="messages"><i class="fas fa-envelope"></i> Messages <span class="unread-badge" id="messageBadge">0</span></a></li>
+        <li><a href="#" class="nav-link" data-section="notifications"><i class="fas fa-bell"></i> Notifications <span class="unread-badge" id="notificationBadge">0</span></a></li>
+        <li id="availabilitiesLink" style="display: none;"><a href="#" class="nav-link" data-section="availabilities"><i class="fas fa-calendar-alt"></i> Disponibilités</a></li>
+        <li><a href="#" class="nav-link" data-section="profile"><i class="fas fa-user-circle"></i> Profil</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="menu-toggle" id="menuToggle">
+  <i class="fas fa-bars"></i>
+</div>
+
+      <div class="search-container">
+        <input type="text" placeholder="Chercher..." id="searchInput" />
+        <i class="fas fa-search"></i>
+      </div>
+      <div class="top-bar-right">
+        <div class="notification-icon">
+          <i class="fas fa-bell"></i>
+          <span class="notification-badge" id="notificationBadge">0</span>
+        </div>
+        <div class="user-profile">
+          <img id="profileImg" src="images/doctor-pictures.jpg" alt="Profil" />
+          <div class="user-info">
+            <p id="userName">Utilisateur</p>
+            <small id="userRole">Patient</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Sections -->
+    <div class="content">
+      <!-- Dashboard Accueil -->
+      <section id="dashboard-section" class="section active">
+        <div class="section-header">
+          <h2>Tableau de Bord</h2>
+          <p>Bienvenue sur votre espace de santé personnalisé</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #e3f2fd;">
+              <i class="fas fa-calendar-check" style="color: rgb(109,157,115);"></i>
+            </div>
+            <div class="stat-content">
+              <h3 id="appointmentCount">0</h3>
+              <p>Rendez-vous prévus</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #f3e5f5;">
+              <i class="fas fa-flask" style="color: rgb(17,93,90);"></i>
+            </div>
+            <div class="stat-content">
+              <h3 id="consultationCount">0</h3>
+              <p>Consultations</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #e8f5e9;">
+              <i class="fas fa-heartbeat" style="color: #388e3c;"></i>
+            </div>
+            <div class="stat-content">
+              <h3 id="vitalCount">0</h3>
+              <p>Signes vitaux enregistrés</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background:  rgb(17,93,90);">
+              <i class="fas fa-envelope-open" style="color: rgb(251,252,254);"></i>
+            </div>
+            <div class="stat-content">
+              <h3 id="messageCount">0</h3>
+              <p>Messages non lus</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Graphiques -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Signes vitaux récents</h3>
+            <canvas id="vitalChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Rendez-vous par mois</h3>
+            <canvas id="appointmentsChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Messages Section -->
+      <section id="messages-section" class="section">
+        <div class="section-header">
+          <h2>Messages</h2>
+        </div>
+        <div class="messages-container">
+          <div class="card">
+            <div class="card-body">
+              <div id="messagesList" style="min-height: 300px;">
+                <p class="text-muted">Aucun message</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notifications Section -->
+      <section id="notifications-section" class="section">
+        <div class="section-header">
+          <h2>Notifications</h2>
+        </div>
+        <div class="messages-container">
+          <div class="card">
+            <div class="card-body">
+              <div id="notificationsList" style="min-height: 300px;">
+                <p class="text-muted">Aucune notification</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Availabilities Section -->
+      <section id="availabilities-section" class="section">
+        <div class="section-header">
+          <h2>Disponibilités</h2>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <p>Gérer vos disponibilités ici.</p>
+            <!-- Add form or table for availabilities -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Vitals Section -->
+      <section id="vitals-section" class="section">
+        <div class="section-header">
+          <h2>Signes Vitaux</h2>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <table id="vitalsTable" class="table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Tension</th>
+                  <th>Fréquence cardiaque</th>
+                  <th>Température</th>
+                  <th>O2</th>
+                  <th>Respiration</th>
+                  <th>Poids</th>
+                  <th>Taille</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="vitalsList">
+                <tr><td colspan="9" class="text-muted">Aucun signe vital</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Appointments Section -->
+      <section id="appointments-section" class="section">
+        <div class="section-header">
+          <h2>Rendez-vous</h2>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <table id="appointmentsTable" class="table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Heure</th>
+                  <th>Médecin</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="appointmentsList">
+                <tr><td colspan="4" class="text-muted">Aucun rendez-vous</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Consultations Section -->
+      <section id="consultations-section" class="section">
+        <div class="section-header">
+          <h2>Consultations</h2>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <table id="consultationsTable" class="table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Médecin</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="consultationsList">
+                <tr><td colspan="3" class="text-muted">Aucune consultation</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+<!-- 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const user = JSON.parse(localStorage.getItem("user"));
+      if (!user) window.location.href = "login.html";
+
+      document.getElementById("userName").textContent = user.fullname || "Utilisateur";
+      document.getElementById("userRole").textContent = user.role === "doctor" ? "Médecin" : "Patient";
+
+      if (user.role === "doctor") {
+        document.getElementById("availabilitiesLink").style.display = "block";
+      }
+
+      setupNavigation();
+      loadDashboardData();
+      setupSearch();
+    });
+
+    function setupNavigation() {
+      document.querySelectorAll(".nav-link").forEach(link => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const section = e.currentTarget.dataset.section;
+          document.querySelectorAll(".nav-link").forEach(l => l.classList.remove("active"));
+          e.currentTarget.classList.add("active");
+          document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+          document.getElementById(section + "-section").classList.add("active");
+        });
+      });
+    }
+
+    function loadDashboardData() {
+      loadMessages();
+      loadVitals();
+      loadAppointments();
+      loadConsultations();
+    }
+
+    // ===== Messages =====
+    function loadMessages() {
+      const user = JSON.parse(localStorage.getItem("user"));
+      fetch(`http://127.0.0.1:8080/vital/backend/config/api/messages.php?user1=${user.id}`)
+        .then(res => res.json())
+        .then(data => {
+          const unread = data.filter(m => !m.is_read).length;
+          document.getElementById("messageCount").textContent = unread;
+          document.getElementById("messageBadge").textContent = unread;
+          document.getElementById("notificationBadge").textContent = unread;
+          displayMessagesList(data);
+        });
+    }
+    function displayMessagesList(messages) {
+      const list = document.getElementById("messagesList");
+      if (!messages.length) return list.innerHTML = '<p class="text-muted">Aucun message</p>';
+      list.innerHTML = messages.map(msg => `
+        <div class="message-item ${msg.is_read ? '' : 'unread'}">
+          <div class="message-sender">${msg.sender_name || 'Utilisateur'}</div>
+          <p>${msg.content}</p>
+          <small>${msg.sent_at}</small>
+        </div>
+      `).join("");
+    }
+
+    // ===== Vitals =====
+    function loadVitals() {
+      const user = JSON.parse(localStorage.getItem("user"));
+      fetch(`http://127.0.0.1:8080/vital/backend/config/api/vitals.php?patient_id=${user.id}`)
+        .then(res => res.json())
+        .then(data => {
+          const count = Array.isArray(data) ? data.length : 0;
+          document.getElementById("vitalCount").textContent = count;
+          displayVitalsList(data);
+          renderVitalChart(data);
+        });
+    }
+    function displayVitalsList(vitals) {
+      const tbody = document.getElementById("vitalsList");
+      if (!vitals.length) return tbody.innerHTML = '<tr><td colspan="9" class="text-muted">Aucun signe vital</td></tr>';
+      tbody.innerHTML = vitals.map(v => `
+        <tr>
+          <td>${v.measured_at}</td>
+          <td>${v.blood_pressure || '-'}</td>
+          <td>${v.heart_rate || '-'}</td>
+          <td>${v.temperature || '-'}</td>
+          <td>${v.oxygen_saturation || '-'}</td>
+          <td>${v.respiratory_rate || '-'}</td>
+          <td>${v.weight || '-'}</td>
+          <td>${v.height || '-'}</td>
+          <td>${v.notes || '-'}</td>
+        </tr>
+      `).join("");
+    }
+    function renderVitalChart(vitals) {
+      const ctx = document.getElementById('vitalChart').getContext('2d');
+      const labels = vitals.map(v => v.measured_at);
+      const data = {
+        labels,
+        datasets: [
+          { label: 'Fréquence cardiaque', data: vitals.map(v => v.heart_rate || 0), borderColor: 'red', fill: false },
+          { label: 'Température', data: vitals.map(v => v.temperature || 0), borderColor: 'blue', fill: false },
+        ]
+      };
+      new Chart(ctx, { type: 'line', data, options: { responsive: true } });
+    }
+
+    // ===== Appointments =====
+    function loadAppointments() {
+      fetch("http://127.0.0.1:8080/vital/backend/config/api/appointments.php")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("appointmentCount").textContent = data.length || 0;
+          displayAppointmentsList(data);
+          renderAppointmentsChart(data);
+        });
+    }
+    function displayAppointmentsList(appts) {
+      const tbody = document.getElementById("appointmentsList");
+      if (!appts.length) return tbody.innerHTML = '<tr><td colspan="4" class="text-muted">Aucun rendez-vous</td></tr>';
+      tbody.innerHTML = appts.map(a => `
+        <tr>
+          <td>${a.date}</td>
+          <td>${a.time}</td>
+          <td>${a.doctor_name || '-'}</td>
+          <td>${a.status || '-'}</td>
+        </tr>
+      `).join("");
+    }
+    function renderAppointmentsChart(appts) {
+      const ctx = document.getElementById('appointmentsChart').getContext('2d');
+      const labels = [...new Set(appts.map(a => a.date))];
+      const data = labels.map(d => appts.filter(a => a.date === d).length);
+      new Chart(ctx, { type: 'bar', data: { labels, datasets:[{label:'Rendez-vous', data, backgroundColor:'green'}] }, options:{responsive:true} });
+    }
+
+    // ===== Consultations =====
+    function loadConsultations() {
+      fetch("http://127.0.0.1:8080/vital/backend/config/api/consultations.php")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("consultationCount").textContent = data.length || 0;
+          displayConsultationsList(data);
+        });
+    }
+    function displayConsultationsList(consults) {
+      const tbody = document.getElementById("consultationsList");
+      if (!consults.length) return tbody.innerHTML = '<tr><td colspan="3" class="text-muted">Aucune consultation</td></tr>';
+      tbody.innerHTML = consults.map(c => `
+        <tr>
+          <td>${c.date}</td>
+          <td>${c.doctor_name || '-'}</td>
+          <td>${c.notes || '-'}</td>
+        </tr>
+      `).join("");
+    }
+
+    // ===== Logout =====
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      if (confirm("Êtes-vous sûr de vouloir vous déconnecter ?")) {
+        localStorage.removeItem("user");
+        window.location.href = "login.html";
+      }
+    });
+
+    // ===== Search Functionality =====
+    function setupSearch() {
+      const input = document.getElementById("searchInput");
+      input.addEventListener("input", function() {
+        const query = this.value.toLowerCase();
+        const activeSection = document.querySelector(".section.active");
+        if (!activeSection) return;
+
+        if (activeSection.id === "messages-section") {
+          const messages = activeSection.querySelectorAll(".message-item");
+          messages.forEach(msg => {
+            msg.style.display = msg.textContent.toLowerCase().includes(query) ? "" : "none";
+          });
+        }
+
+        if (activeSection.id === "vitals-section") {
+          const rows = activeSection.querySelectorAll("#vitalsList tr");
+          rows.forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(query) ? "" : "none";
+          });
+        }
+
+        if (activeSection.id === "appointments-section") {
+          const rows = activeSection.querySelectorAll("#appointmentsList tr");
+          rows.forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(query) ? "" : "none";
+          });
+        }
+
+        if (activeSection.id === "consultations-section") {
+          const rows = activeSection.querySelectorAll("#consultationsList tr");
+          rows.forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(query) ? "" : "none";
+          });
+        }
+      });
+    }
+  </script>
+  <section id="dashboard-patient" class="section">
+  <div class="section-header">
+    <h2>Tableau de Bord Patient</h2>
+    <p>Bienvenue dans votre espace santé</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><h3 id="pt-appointments">0</h3><p>Rendez-vous</p></div>
+    <div class="stat-card"><h3 id="pt-consultations">0</h3><p>Consultations</p></div>
+    <div class="stat-card"><h3 id="pt-vitals">0</h3><p>Signes vitaux</p></div>
+    <div class="stat-card"><h3 id="pt-msg">0</h3><p>Messages non lus</p></div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card"><h3>Signes vitaux</h3><canvas id="patientVitalChart"></canvas></div>
+    <div class="chart-card"><h3>Rendez-vous</h3><canvas id="patientAppointmentChart"></canvas></div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (!user) window.location.href = "login.html";
+
+  const role = user.role;
+
+  document.getElementById("userName").textContent = user.fullname;
+  document.getElementById("userRole").textContent = role === "doctor" ? "Médecin" : "Patient";
+
+  if (role === "doctor") {
+    document.getElementById("dashboard-patient").style.display = "none";
+    document.getElementById("dashboard-doctor").classList.add("active");
+  } else {
+    document.getElementById("dashboard-doctor").style.display = "none";
+    document.getElementById("dashboard-patient").classList.add("active");
+  }
+
+  setupNavigation();
+  loadDashboardData();
+  setupSearch();
+});
+</script> -->
+</body>
+</html>
